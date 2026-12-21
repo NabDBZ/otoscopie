@@ -40,7 +40,7 @@ function earView(){
  if(!four&&labels){
   overlay=labelText.map(([n,t,l,h],j)=>'<button class="pointLabel" style="left:'+mirror(l)+'%;top:'+h+'%" data-act="repere" data-id="'+j+'" aria-label="'+n+'">'+(j+1)+'</button>').join('')
  }else if(step===0){
-  overlay='<svg class="trace" viewBox="0 0 100 75" aria-hidden="true"><path class="vectorShadow"/><path class="vector"/></svg><button class="drag" style="left:'+x+'%;top:'+y+'%" data-act="drag" aria-label="Traction du pavillon. Glissez ou utilisez les choix de direction.">'+I('hand',26)+'</button>'
+  overlay='<div class="canal '+(baby?'upper':'')+'" hidden></div><svg class="trace" preserveAspectRatio="none" viewBox="0 0 100 75" aria-hidden="true"><path class="vectorShadow"/><path class="vector"/></svg><button class="drag" style="left:'+x+'%;top:'+y+'%" data-act="drag" aria-label="Traction du pavillon. Glissez ou utilisez les choix de direction.">'+I('hand',26)+'</button>'
  }
  if(step!==0&&sim.pos&&!labels){
   overlay+='<span class="touched '+(feedback?(feedback.ok?'yes':'no'):'')+'" style="left:'+sim.pos[0]+'%;top:'+sim.pos[1]+'%"></span>'
@@ -69,16 +69,24 @@ function redraw(){
   const [x,y]=relative(box,e);sim.pos=[x,y];sim.feedback=null
   const a=mirror(x)
   if(sim.step===1)sim.sel=a<34&&y>32&&y<90?1:0
-  if(sim.step===3)sim.sel=(y<39)?1:x<50?0:2
+  if(sim.step===3){sim.sel=(y<39)?1:x<50?0:2;sim.precise=true}
   if(sim.step===2&&sim.sel===null)toast('Indiquez maintenant comment avancer.')
   redraw()
  }
  if(sim.step===0&&sim.sel!==null&&!sim.labels)showVector()
+ if(sim.step===2&&!sim.labels&&!sim.feedback?.ok){
+   box.onpointermove=e=>{if(e.pointerType==='mouse'){
+    const [x,y]=relative(box,e);box.style.setProperty('--x',x+'%');box.style.setProperty('--y',y+'%');box.classList.add('aim')
+   }}
+   box.onpointerleave=()=>box.classList.remove('aim')
+ }
 }
 function relative(el,e){let r=el.getBoundingClientRect();return [100*(e.clientX-r.left)/r.width,100*(e.clientY-r.top)/r.height]}
 function showVector(dest){
  const [x,y]=target(),sel=sim.sel,r=sim.right?-1:1
- const [a,b]=dest||[x+r*(sel===2?-16:14),y+(sel===2?0:sel===0?-12:12)]
+ const [a,b]=dest||[x+r*(sel===2?-14:10),y+(sel===2?0:sel===0?-9:9)]
+ const preview=$('.canal')
+ if(preview){preview.hidden=false;preview.innerHTML=canalSketch(Math.min(1,Math.max(0,Math.min((a-x)*r,(b-y)*(sim.baby?1:-1))/9)))}
  const path='M'+x+' '+y*.75+'L'+a+' '+b*.75
  $$('.trace path').forEach(p=>p.setAttribute('d',path))
  const v=$('.drag');v.style.left=a+'%';v.style.top=b+'%';v.classList.add('moved')
@@ -108,7 +116,7 @@ function bindDrag(box){
  btn.onkeydown=e=>{if(['Enter',' '].includes(e.key))$('.option')?.focus()}
 }
 function chooseOpt(i){
- sim.sel=i;sim.feedback=null
+ sim.sel=i;sim.feedback=null;sim.precise=false
  if(sim.step===1)sim.pos=i===2?null:[mirror(i===1?24:63),i===1?62:50]
  if(sim.step===3)sim.pos=[[31,51],[50,18],[70,75]][i]
  redraw();$$('.option')[i]?.focus({preventScroll:true})
@@ -128,6 +136,7 @@ function validate(){
  if(sim.sel===null)sim.feedback={text:'Choisissez une réponse pour valider cette étape.'}
  else if(sim.step===2&&sim.sel===0&&!sim.pos)sim.feedback={text:'Touchez aussi le méat sur la vue ou utilisez le bouton ci-dessous.<button class="textlink" data-act="assist">Localiser le méat</button>'}
  else if(sim.step===2&&sim.sel===0&&Math.hypot(mirror(sim.pos[0])-40,sim.pos[1]-48)>10)sim.feedback={text:'Le geste est prudent, mais la position est à revoir. Cherchez l’orifice sombre derrière le tragus.'}
+ else if(sim.step===3&&sim.precise&&Math.hypot(sim.pos[0]-(sim.right?70:31),sim.pos[1]-(sim.right?75:50))>10)sim.feedback={text:'Visez précisément la petite plage lumineuse en dessous du manche du marteau. Vous pouvez aussi utiliser les choix.'}
  else if(sim.sel===c.correct)sim.feedback={ok:true}
  else sim.feedback={text:c.miss[sim.sel]}
  redraw()
@@ -137,4 +146,11 @@ function technique(){
 }
 function safety(){
  show('<h2>Avant de commencer</h2><ol><li>Vérifier l’état général, la douleur, la fièvre, la baisse auditive, les vertiges et les signes d’urgence. Obtenir le consentement et expliquer le geste.</li><li>Se laver les mains, vérifier l’éclairage et choisir le plus grand embout propre confortable. Changer d’embout entre les oreilles.</li><li>Examiner le pavillon et la mastoïde. Tester doucement la sensibilité du tragus. Commencer du côté le moins douloureux.</li><li>Arrêter si douleur vive, résistance ou mouvement. Un tympan masqué reste non évalué. Ne pas irriguer ni insuffler en cas de perforation possible.</li></ol><div class="callout">En pharmacie, respecter le champ d’exercice, les protocoles applicables et les limites de sa formation. Les signes inquiétants priment sur la poursuite de l’examen.</div>'+sourcePanel([1,2,7,8,19,28,37,43])+'<button class="primary" data-go="ressources">Consulter les signaux d’alarme</button>')
+}
+// Le dessin compare une ligne de visée et le trajet courbe du conduit.
+// Il ne quantifie aucune force et ne recommande pas de profondeur.
+function canalSketch(fraction){
+ const amplitude=23*(1-fraction)
+ const path='M9 34 C46 '+(34-amplitude*2.3)+' 68 '+(34+amplitude*2.4)+' 111 34 S154 34 162 34'
+ return '<svg viewBox="0 0 186 70" aria-hidden="true"><path fill="none" d="'+path+'" stroke="#d5977d" stroke-width="32"/><path fill="none" d="'+path+'" stroke="#fff1e5" stroke-width="23"/><path d="M156 17 Q150 33 165 51" stroke="#657b91" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 34H154" stroke="'+(fraction>.72?'#00796d':'#b1512c')+'" stroke-width="3" stroke-dasharray="6 4"/></svg><span>Axe du conduit · schéma</span>'
 }

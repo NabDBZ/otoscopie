@@ -43,7 +43,7 @@ const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 function photoList(){return Object.keys(atlas).filter(k=>(!af||k[0]===af)&&plain(k+' '+groupNames[k[0]]+' '+atlas[k][1]).includes(plain(search)))}
 function atlasPage(){
  app.innerHTML=pageTitle('Atlas photographique','80 planches cliniques. Agrandissez une vue, comparez deux images ou masquez les légendes pour vous entraîner.')+
- '<div class="filters"><button class="primary vision" data-act="vision">'+I('play',16)+'Quiz photo</button><label class="search">'+I('search')+'<input id="search" aria-label="Rechercher un signe" placeholder="Rechercher un signe…"></label>'+
+ '<div class="filters"><button class="primary vision" data-act="vision">'+I('play',16)+'Quiz photo</button><button class="secondary" data-act="hunt">'+I('aim',17)+'Repérage</button><label class="search">'+I('search')+'<input id="search" aria-label="Rechercher un signe" placeholder="Rechercher un signe…"></label>'+
  choose('af','Catégorie',opt('','Toutes les catégories',!af)+Object.entries(groupNames).map(([k,v])=>opt(k,v,af===k)).join(''))+
  '<button class="secondary" data-act="hide">'+I('eye')+'<span>'+(state.hide?'Afficher':'Masquer')+' les légendes</span></button><button class="primary" data-act="pair">'+I('compare')+'<span id="pairlabel"></span></button></div><div id="gallery"></div>'
  $('#search').value=search;$('#search').oninput=e=>{search=e.target.value;gallery()};gallery()
@@ -80,7 +80,7 @@ function progressPage(){
  '<div class="stats">'+[[count+'/50','Cas pratiqués'],[score,'Derniers essais réussis'],[count-score,'Cas à revoir'],[Object.keys(state.sim).length+'/4','Simulations terminées']].map(([a,b])=>'<div><h2>'+a+'</h2>'+b+'</div>').join('')+'</div><div class="resource"><h2>Par thème</h2>'+[...'AMEDB'].map(k=>{
  const l=exercises.filter(c=>c.group===k&&state.cases[c.id]?.ok)
  return '<div class="barline"><b>'+groupNames[k]+'</b><progress max="10" value="'+l.length+'"></progress><span>'+l.length+' / 10 réussis</span><button class="textlink" data-act="group" data-code="'+k+'">Pratiquer</button></div>'}).join('')+
- '<div class="flex"><button class="primary" data-act="review" '+(count===score?'disabled':'')+'>Revoir mes erreurs</button><button data-act="saved" class="secondary">Mes favoris ('+state.saved.length+')</button></div></div><div class="resource"><h2>Simulations</h2>'+['ag','ad','bg','bd'].map(k=>'<div class="apart"><span>'+(k[0]==='a'?'Adulte':'Nourrisson')+' · oreille '+(k[1]==='d'?'droite':'gauche')+'</span><button class="textlink" data-act="version" data-code="'+k+'">'+(state.sim[k]?'Validé · refaire':'Commencer')+'</button></div>').join('')+'</div><button class="quiet" data-act="clear">Effacer mes résultats sur cet appareil</button>'
+ '<div class="flex"><button class="primary" data-act="review" '+(count===score?'disabled':'')+'>Revoir mes erreurs</button><button data-act="saved" class="secondary">Mes favoris ('+state.saved.length+')</button></div></div>'+huntProgress()+'<div class="resource"><h2>Simulations</h2>'+['ag','ad','bg','bd'].map(k=>'<div class="apart"><span>'+(k[0]==='a'?'Adulte':'Nourrisson')+' · oreille '+(k[1]==='d'?'droite':'gauche')+'</span><button class="textlink" data-act="version" data-code="'+k+'">'+(state.sim[k]?'Validé · refaire':'Commencer')+'</button></div>').join('')+'</div><button class="quiet" data-act="clear">Effacer mes résultats sur cet appareil</button>'
 }
 function resources(){
  app.innerHTML=pageTitle('Ressources','Aide à l’apprentissage pour les pharmaciens du Québec. Aucun renseignement sur un patient réel ne doit être saisi.')+
@@ -89,6 +89,7 @@ function resources(){
  '<div class="resource"><h2>Utilisation et limites</h2><p>Formation indépendante non accréditée, sans validation clinique externe. Le simulateur enseigne une direction et des repères. Il ne reproduit ni la résistance du conduit ni la profondeur d’insertion. Pratiquez sous supervision avant tout examen réel.</p><p>Les décisions thérapeutiques évoquées dans les corrigés résument les guides cliniques. Elles ne confèrent aucune autorisation de diagnostic ou de prescription. Vérifiez votre champ d’exercice, vos compétences, les conditions en vigueur et vos protocoles locaux.</p><p>Les vignettes sont fictives. Les niveaux indiquent la difficulté de l’exercice, indépendamment de la gravité clinique. Les deux modèles externes sont des illustrations générées. Les 80 planches de l’atlas sont des photographies publiées, dont certaines présentent plusieurs vues ou le suivi d’un même patient. Les légendes décrivent la source et les constatations visibles.</p><p>Usage pédagogique non commercial. Conserver les crédits et liens de licence sur chaque vue agrandie. Ne pas modifier les planches ND ni retirer les filigranes. Voir les <a href="https://dermnetnz.org/image-licence" target="_blank">conditions de DermNet</a>.</p></div><div class="resource"><h2>Références</h2><p>Recherche documentaire du 21 décembre 2026. Consulter les versions courantes avant toute décision clinique.</p>'+sources.map((s,i)=>'<details><summary>'+s.title+'</summary><p>'+s.note+'</p><a class="textlink" target="_blank" rel="noopener" href="'+s.url+'">Consulter la source</a></details>').join('')+'</div>'
 }
 function render(){
+ stopDemo();restEar();lastVisual=''
  if(modal.open)modal.close()
  sim.large=false;document.body.classList.remove('large');header()
  const [page,id]=location.hash.slice(1).split('/')
@@ -98,7 +99,7 @@ function render(){
 }
 function largeMode(){sim.large=!sim.large;document.body.classList.toggle('large',sim.large);$('.trainer').scrollTop=0}
 window.addEventListener('hashchange',render)
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&sim.large)largeMode()})
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open){if(demo)redraw();else if(sim.large)largeMode()}})
 modal.onclick=e=>{if(e.target===modal&&e.offsetX<0)modal.close()}
 document.onchange=e=>{
  const t=e.target
@@ -110,6 +111,18 @@ document.onclick=e=>{
  if(b.dataset.go){if(modal.open)modal.close();jump(b.dataset.go);return}
  const {act,code}=b.dataset,i=Number(b.dataset.id)
  switch(act){
+ case 'handPhoto':pauseDemo();technique();break
+ case 'demo':startDemo();break
+ case 'practice':redraw();$('.option,.lesson .primary')?.focus({preventScroll:true});break
+ case 'toggleDemo':if(demo.playing)pauseDemo();else playDemo();break
+ case 'speed':playRate=playRate===1?.5:1;b.textContent=speedText();break
+ case 'restart':demo.t=0;drawDemo();playDemo();break
+ case 'beat':pauseDemo();demo.t=i*4000+3000;drawDemo();break
+ case 'revisit':if(i<sim.step){sim.step=i;cleanStep();redraw()}break
+ case 'hunt':startHunt();break
+ case 'huntNext':nextHunt();break
+ case 'huntReveal':markHunt(null);break
+ case 'huntRepeat':startHunt(true);break
  case 'vision':startQuiz();break
  case 'photoreply':photoReply(i);break
  case 'photoNext':trial++;quizPhoto();break
@@ -125,8 +138,8 @@ document.onclick=e=>{
  case 'redo':cleanStep();redraw();break
  case 'large':largeMode();break
  case 'side':sim.right=!sim.right;cleanStep();redraw();break
- case 'safety':safety();break
- case 'method':technique();break
+ case 'safety':if(demo)pauseDemo();safety();break
+ case 'method':if(demo)pauseDemo();technique();break
  case 'inspect':slide(sim.right?'N01':'N02');break
  case 'mark':state.saved=state.saved.includes(i)?state.saved.filter(x=>x!==i):[...state.saved,i];save();b.outerHTML=bookmark(i);if(location.hash==='#cas'&&filter.status==='s')casesPage();toast(state.saved.includes(i)?'Cas ajouté aux favoris':'Cas retiré des favoris');break
  case 'all':filter={group:'',level:0,status:''};search='';af='';render();break

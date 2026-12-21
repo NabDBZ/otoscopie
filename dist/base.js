@@ -47,6 +47,6 @@ function header(){
  $('.progress').innerHTML='<span class="ring" style="--v:'+n*2+'%">'+I('bars',16)+'</span><span>Ma progression<small>'+n+' / 50 cas</small></span>'
  $('.progress').ariaLabel='Ma progression, '+n+' cas sur 50'
 }
-const smallCard=(c)=>'<article class="card"><button class="access" data-go="cas/'+c.id+'" aria-label="Pratiquer le cas · '+c.title+'"></button><div class="thumb">'+compactPhoto(c.img)+'</div><div class="ctext">'+tag(c.level)+'<h3>'+c.title+'</h3><div class="muted">'+c.age+' <span>·</span> '+(state.cases[c.id]?(state.cases[c.id].ok?'Réussi':'À revoir'):(''+(1+c.level)+' min'))+'</div></div>'+bookmark(c.id)+'</article>'
+const smallCard=(c)=>'<article class="card"><button class="access" data-go="cas/'+c.id+'" aria-label="Pratiquer le cas · '+visitTitle(c)+'"></button><div class="thumb">'+visitPortrait(c.id,false)+'</div><div class="ctext">'+tag(c.level)+'<h3>'+visitTitle(c)+'</h3><div class="muted">'+c.age+' <span>·</span> '+(state.cases[c.id]?(state.cases[c.id].ok?'Réussi':'À revoir'):(''+(1+c.level)+' min'))+'</div></div>'+bookmark(c.id)+'</article>'
 function bookmark(i){let on=state.saved.includes(i);return '<button data-act="mark" data-id="'+i+'" aria-pressed="'+on+'" title="'+(on?'Retirer des favoris':'Ajouter aux favoris')+'" class="mark icon '+(on?'on':'')+'" aria-label="Favori">'+I('bookmark',19)+'</button>'}
 function featured(){return '<div class="sectiontitle"><h2>Cas à pratiquer</h2><a href="#cas">Voir les 50 cas</a></div><div class="cards">'+[20,2,46].map(i=>smallCard(exercises[i])).join('')+'</div>'}

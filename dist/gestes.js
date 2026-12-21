@@ -1,8 +1,8 @@
 shapes.pause='M8 5v14M16 5v14'
 shapes.aim='M12 2v5m0 10v5M2 12h5m10 0h5 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0'
 // Vue schématique de l'instrument. L'origine du dessin est centrée sur la pointe.
-function instrument(){
- return `<div class="instrument${sim.right?' flip':''}" aria-hidden="true"><svg viewBox="0 -62 242 280" overflow="visible">
+function instrument(right=sim.right){
+ return `<div class="instrument${right?' flip':''}" aria-hidden="true"><svg viewBox="0 -62 242 280" overflow="visible">
  <defs>
   <linearGradient id="metal"><stop stop-color="#577485"/><stop offset=".2" stop-color="#eef7fb"/><stop offset=".46" stop-color="#b7cbd6"/><stop offset=".76" stop-color="#6a8492"/><stop offset="1" stop-color="#30485b"/></linearGradient>
   <linearGradient id="noir"><stop stop-color="#0d1b25"/><stop offset=".32" stop-color="#395365"/><stop offset=".48" stop-color="#213745"/><stop offset="1" stop-color="#091725"/></linearGradient>

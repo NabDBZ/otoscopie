@@ -188,10 +188,10 @@ function restEar(){
  skinFrame=skinX=skinY=0
  relief?.canvas.remove()
 }
-function pullEar(x,y,snap=false){
- const img=$('img.scene'),baby=sim.baby,right=sim.right,version=++skinVersion
+function pullEar(x,y,snap=false,model=sim){
+ const img=$('img.scene'),baby=model.baby,right=model.right,version=++skinVersion
  if(!img||!img.naturalWidth){
-  if(img)img.onload=()=>{if(version===skinVersion)pullEar(x,y,snap)}
+  if(img)img.onload=()=>{if(version===skinVersion)pullEar(x,y,snap,model)}
   return
  }
  if(!relief||relief.baby!==baby){

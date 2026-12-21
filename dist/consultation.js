@@ -1,6 +1,10 @@
 // Simulation de consultation. Les réponses et l'ordre du dialogue restent sur l'appareil.
 let visit=null, series=null
-const visitSteps=['Entretien','Indices','Orientation','Suite','Bilan']
+function visitStep(v){
+ const work=oActive(v)
+ if(v.bypass)return [v.step===2?1:work?2:v.step===3?3:4,['Accueil','Orientation','Otoscope','Suite','Bilan']]
+ return [!v.step?0:work?1:v.step+1,['Entretien','Otoscope','Indices','Orientation','Suite','Bilan']]
+}
 const visitDomains=['Indice clé','Orientation','Suite du cas']
 const visitFields=['clue','orientation','follow']
 const accompanied=id=>id<19||[23,37,38,41].includes(id)
@@ -35,7 +39,7 @@ function startSeries(ids){
 function visitResume(){
  const v=state.pending,c=exercises[v?.id]
  if(!c||v.step>3)return ''
- return `<div class="vResume"><div>${I('clock')}<span><b>${c.title}</b> · ${visitSteps[v.step]}${v.run?' · Série en cours':''}</span></div>${visitBtn('Resume','Reprendre','secondary',v.id)}</div>`
+ return `<div class="vResume"><div>${I('clock')}<span><b>${visitTitle(c)}</b> · ${visitStep(v)[1][visitStep(v)[0]]}${v.run?' · Série en cours':''}</span></div>${visitBtn('Resume','Reprendre','secondary',v.id)}</div>`
 }
 function casePage(id){
  if(!exercises[id]){jump('cas');return}
@@ -47,10 +51,14 @@ function casePage(id){
  focusCase=id
  if(p) visit={...p,run:undefined}
  else visit=newVisit(id)
+ if(!visit.exam){
+  visit.exam=newExam(id)
+  if(visit.step>1||visit.picks[0]!==null)visit.exam.phase='done'
+ }
  paintVisit()
 }
 function newVisit(id){
- return {id,step:0,asked:[],picks:[null,null,null],order:[shuffle([0,1]),shuffle([0,1,2]),shuffle([0,1])],bypass:false,photo:null}
+ return {id,step:0,exam:newExam(id),asked:[],picks:[null,null,null],order:[shuffle([0,1]),shuffle([0,1,2]),shuffle([0,1])],bypass:false,photo:null}
 }
 function keepVisit(){
  if(visit.step<4)state.pending={...visit,run:series}
@@ -58,10 +66,11 @@ function keepVisit(){
  save()
 }
 function visitTrail(v){
- return `<ol class="vTrail" aria-label="Étapes de la consultation" style="--done:${v.step*25}%">${visitSteps.map((s,i)=>{
- const past=i<v.step,skip=v.bypass&&i<2
+ const [step,labels]=visitStep(v)
+ return `<ol class="vTrail steps${labels.length}" aria-label="Étapes de la consultation" style="--done:${step*100/(labels.length-1)}%">${labels.map((s,i)=>{
+ const past=i<step,skip=false
  const num=skip?'–':past?I('check',16):i+1
- return `<li class="${skip?'skipped':past?'past':i===v.step?'here':''}" ${i===v.step?'aria-current="step"':''}><span>${num}</span>${s}</li>`
+ return `<li class="${skip?'skipped':past?'past':i===step?'here':''}" ${i===step?'aria-current="step"':''}><span>${num}</span>${s}</li>`
  }).join('')}</ol>`
 }
 function visitPhotoPanel(c,v){
@@ -78,21 +87,23 @@ function visitConversation(c,t,v,fresh){
  const name=(accompanied(c.id)?'Parent · Enfant de ':'Patient de ')+c.age
  const chat=v.asked.map((j,k)=>`<div class="vExchange${k===n-1&&fresh==='reply'?' newReply':''}"><div class="vAsked"><span class="srVisit">Vous</span>${t.questions[j][0]}</div><div class="vSaid"><span class="srVisit">${who}</span>${t.questions[j][1]}</div></div>`).join('')
  const dialogue=`<div class="vBubbles"><div class="vSaid vOpening">${t.opening}</div>${chat}</div>`
- const notes=`<div class="vRecord"><div class="vLabel">${I('case',18)}Dossier clinique</div><p>${c.q}</p>${v.step===1?`<div class="vReport"><b>${I('eye',18)}Constat</b>${t.report}</div>`:''}</div>`
+ const notes=`<div class="vRecord"><div class="vLabel">${I('case',18)}Dossier clinique</div><p>${urgent&&v.exam.dx==null?oAdmission(c):c.q}</p>${v.step===1?`<div class="vReport"><b>${I('eye',18)}Constat</b>${t.report}</div>`:''}</div>`
  return `<section class="vPerson" aria-label="Consultation simulée">
  <div class="vIdentity">${visitPortrait(c.id,talk)}<div><div class="vCaption">${v.step===0?'Au comptoir':'Consultation'} · Cas fictif</div><h2>${name}</h2></div></div>
- <div class="vHistory">${v.step===0?dialogue+listenLink()+(urgent?`<div class="vSafety">${I('shield')}<div><b>À l’accueil</b>${c.q}</div></div>`:''):notes}
+ <div class="vHistory">${v.step===0?dialogue+listenLink()+(urgent?`<div class="vSafety">${I('shield')}<div><b>À l’accueil</b>${oAdmission(c)}</div></div>`:''):notes}
  ${v.step>0&&(!v.bypass||v.picks[1]!==null)?`<details><summary>${v.bypass?'Questions complémentaires':'Relire l’entretien'}</summary>${v.bypass?t.questions.map(([q,r])=>`<p><b>${q}</b><br>${r}</p>`).join(''):dialogue}</details>`:''}
+ ${v.exam?.phase==='done'&&v.exam.dx!==null?oButton('Replay',I('eye',17)+'Revoir mon examen','secondary oReplay')+oCompareButton():''}
  ${v.step>0&&(!urgent||v.step===4)?visitPhotoPanel(c,v):''}</div></section>`
 }
 function visitInterview(c,t,v){
  const n=v.asked.length,urgent=isUrgent(c)
  const done=n===2
+ if(c.id===42&&!v.alerted)return `<div class="vLabel">${I('shield')}Sécurité</div><h2 id="vPrompt">Douleur en cours de compression</h2><p>Prévenez immédiatement le personnel du caisson. Les données de l’examen seront reconstituées ensuite.</p>${visitBtn('Alert','Alerter le personnel du caisson','primary vImmediate')}`
  const buttons=t.questions.map(([q],i)=>v.asked.includes(i)?'':visitBtn('Ask',visitMessage+q,'option vAsk',i)).join('')
  return `<div class="vLabel">Entretien <span class="vPips">${[0,1].map(i=>`<i class="${i<n?'filled':''}"></i>`).join('')}${n} / 2</span></div>
  <h2 id="vPrompt">${urgent?'Faut-il agir sans attendre ?':done?'L’entretien est terminé':n?'Que voulez-vous préciser ?':'Quelle question poser en premier ?'}</h2>
- ${urgent?`<p>Si vous repérez un signe d’alarme, passez directement à la décision. Les questions sont facultatives.</p>${visitBtn('Direct',I('shield')+'Orienter maintenant','primary vImmediate')}`:!n?'<p>Choisissez une question pour découvrir la réponse, puis complétez l’entretien.</p>':''}
- ${done?`<div class="vReady">${I('case',23)}<div><b>Dossier disponible</b><p>${t.report}</p></div></div>${visitBtn('Next','Analyser les indices',urgent?'secondary':'primary')}`:`<div class="options vQuestions">${buttons}</div>`}`
+ ${urgent?`<p>Ne retardez pas l’orientation pour une otoscopie. Une reconstitution sera disponible après la décision. Les deux questions sont facultatives.</p>${visitBtn('Direct',I('shield')+'Orienter maintenant','primary vImmediate')}`:!n?'<p>Choisissez une question pour découvrir la réponse, puis complétez l’entretien.</p>':''}
+ ${done?`<div class="vReady">${I('case',23)}<div><b>${urgent?'Reconstitution pédagogique':'Examen otoscopique'}</b><p>${urgent?'Étudiez les signes une fois le patient pris en charge.':'Examinez le pavillon et explorez le champ visible avant de formuler votre hypothèse.'}</p></div></div>${visitBtn('Next',urgent?'Activer l’urgence et revoir l’examen':I('ear')+'Prendre l’otoscope',urgent?'secondary':'primary')}`:`<div class="options vQuestions">${buttons}</div>`}`
 }
 function visitDecision(c,t,v){
  if(v.repair)return visitCorrection(c,t,v)
@@ -114,18 +125,18 @@ function visitDecision(c,t,v){
  <div class="feedback ${ok?'good':'wrong'}"><strong>${I(ok?'check':'bulb',18)}${ok?['Bon repérage','Bonne orientation','Bonne décision'][j]:['Un autre indice est plus utile','Orientation à revoir','Conseil à revoir'][j]}</strong>
  ${ok?'':`<b>${list[0]}</b> · `}${why}</div>
  ${j===1?sourcePanel(caseRefs[c.group]):''}
- ${j===1&&!ok?visitBtn('Next','Rectifier mon orientation'):visitBtn('Next',['Choisir l’orientation',isUrgent(c)?'Préparer la transmission':'Découvrir la suite','Voir mon bilan'][j])}</div>`:''
+ ${j===1&&!ok?visitBtn('Next','Rectifier mon orientation'):visitBtn('Next',['Choisir l’orientation',v.bypass?'Revoir l’examen après transfert':isUrgent(c)?'Préparer la transmission':'Découvrir la suite','Voir mon bilan'][j])}</div>`:''
  return `<div class="vLabel">${j===2?visitMessage:I(j?'shield':'aim',19)}${labels[j]}</div>${followUp}
  <h2 id="vPrompt" class="${j===2?'vChange':''}">${title}</h2>${drop}
  <div class="options">${options}</div>${response}`
 }
 function visitResult(c,t,v){
  const idx=seq.indexOf(c.id),last=idx===seq.length-1
- const total=v.bypass?2:3,points=v.picks.filter(x=>x===0).length
+ const total=(v.bypass?2:3)+Number(v.exam.dx!=null),points=v.picks.filter(x=>x===0).length+Number(v.exam.dx===0)
  const results=v.picks.map((k,j)=>`<details class="vRow"><summary><span class="${k===null?'skip':k===0?'win':'missed'}">${I(k===null?'info':k===0?'check':'reset',17)}${visitDomains[j]}</span>${k===null?'Non évalué':k===0?'Réussi':'À revoir'}</summary><p><b>${[t.clues,c.choices,t.plans][j][0]}</b></p><p>${[t.reason,c.a,t.why][j]}</p></details>`).join('')
  return `<div class="vScore"><div class="scoreArc" style="--part:${100*points/total}%"><b>${points} / ${total}</b></div><div><div class="vLabel">Bilan du cas</div><h2 id="vPrompt">${points===total?'Consultation réussie':'Points à revoir'}</h2></div></div>
  ${v.bypass?'<p>Orientation directe. Le repérage de l’indice est exclu du score.</p>':''}
- <div class="vScores">${results}</div><div class="vTakeaway"><b>${severity(c.id)}</b>${c.a}</div>${sourcePanel(caseRefs[c.group])}
+ <div class="vScores">${oResult(v)}${results}</div><div class="vTakeaway"><b>${severity(c.id)}</b>${c.a}</div>${sourcePanel(caseRefs[c.group])}
  <div class="vButtons">${visitBtn('Again',I('reset',16)+'Rejouer','secondary')}${visitBtn('Continue',last?(series?'Bilan de la série':'Ma progression'):'Cas suivant')}</div>`
 }
 function visitFocus(el,block='nearest'){
@@ -135,18 +146,21 @@ function visitFocus(el,block='nearest'){
 }
 function paintVisit(fresh=''){
  const v=visit,c=exercises[v.id],t=entretiens[v.id],idx=seq.indexOf(c.id)
- const body=v.step===0?visitInterview(c,t,v):v.step<4?visitDecision(c,t,v):visitResult(c,t,v)
+ const work=oActive(v)
+ restEar()
+ const body=work?'':v.step===0?visitInterview(c,t,v):v.step<4?visitDecision(c,t,v):visitResult(c,t,v)
  app.innerHTML=`<article class="visit"><div class="vHead">
  <div class="vBack"><a href="#cas">Tous les cas</a><span>${series?'Série':'Cas'} ${idx+1} sur ${seq.length}</span></div>
- <div class="vTitle"><h1>${c.title}</h1>${tag(c.level)}${bookmark(c.id)}</div></div>
+ <div class="vTitle"><h1>${visitTitle(c)}</h1>${tag(c.level)}${bookmark(c.id)}</div></div>
  ${visitTrail(v)}
- <div class="vShell">${visitConversation(c,t,v,fresh)}
- <section class="vTask ${fresh==='start'?'vArrive':''}" aria-labelledby="vPrompt">${body}</section></div>
+ ${work?oWorkspace(earCases[c.id],v.exam):`<div class="vShell">${visitConversation(c,t,v,fresh)}
+ <section class="vTask ${fresh==='start'?'vArrive':''}" aria-labelledby="vPrompt">${body}</section></div>`}
  <div class="vFoot">${idx&&!series?'<button class="quiet" data-act="prev">Cas précédent</button>':'<span></span>'}
  ${v.step!==4&&(v.asked.length||v.step)?visitBtn('Restart',I('reset',16)+'Recommencer le cas','quiet'):''}</div></article>`
- if(v.step===1&&v.picks[0]===null)enableVisitDrag()
+ if(work)bindScope(earCases[c.id],v.exam)
+ else if(v.step===1&&v.picks[0]===null)enableVisitDrag()
  if(!fresh||fresh==='photo')return
- const target=$(fresh==='reply'?'.newReply':fresh==='answer'?'.vReply':v.step===1||v.step===0?'.vShell':'.vTask')
+ const target=$(fresh==='reply'?'.newReply':fresh==='answer'?'.vReply':work?(['dx','checked'].includes(v.exam.phase)?'.oTask':'.oShell'):v.step===1||v.step===0?'.vShell':'.vTask')
  if(target){
   target.setAttribute('tabindex','-1')
   visitFocus(target,innerWidth>740||fresh==='answer'?'nearest':'start')
@@ -166,8 +180,9 @@ function enableVisitDrag(){
 function scoreVisit(){
  const v=visit
  const [clue,orientation,follow]=v.picks.map(k=>k===null?null:k===0)
- const ok=clue!==false&&orientation&&follow
- const record={ok,clue,orientation,follow,attempts:(state.cases[v.id]?.attempts||0)+1}
+ const diagnosis=v.exam.dx==null?null:v.exam.dx===0
+ const ok=clue!==false&&orientation&&follow&&diagnosis!==false
+ const record={ok,diagnosis,clue,orientation,follow,attempts:(state.cases[v.id]?.attempts||0)+1}
  state.cases[v.id]=record
  if(series)series.results[v.id]=record
 }
@@ -185,9 +200,13 @@ function visitAction(act,i){
  const v=visit
  if(!v)return
  const c=exercises[v.id]
+ if(oActive(v)&&!['visitAgain','visitRestart'].includes(act))return
  switch(act){
+  case 'visitAlert':
+   if(v.step===0&&v.id===42)v.alerted=true
+   break
   case 'visitAsk':
-   if(v.step||v.asked.includes(i)||![0,1].includes(i))return
+   if((c.id===42&&!v.alerted)||v.step||v.asked.includes(i)||![0,1].includes(i))return
    v.asked.push(i);keepVisit();paintVisit('reply');return
   case 'visitDirect':
    if(!isUrgent(c)||v.step)return
@@ -229,8 +248,8 @@ function visitAction(act,i){
 }
 function visitProgress(){
  const records=Object.values(state.cases)
- const bars=[...visitDomains,'Photo au premier essai'].map((title,j)=>{
-  const results=(j===3?Object.values(state.caseImages||{}):records.map(r=>r[visitFields[j]])).filter(x=>typeof x==='boolean')
+ const bars=[...visitDomains,'Hypothèse clinique','Photo au premier essai'].map((title,j)=>{
+  const results=(j===4?Object.values(state.caseImages||{}):records.map(r=>r[visitFields[j]||'diagnosis'])).filter(x=>typeof x==='boolean')
   const n=results.filter(Boolean).length
   return `<div class="vMetric"><b>${title}</b><progress aria-label="${title}" max="${results.length||1}" value="${n}"></progress><span>${results.length?n+' / '+results.length:'À faire'}</span></div>`
  }).join('')
@@ -241,13 +260,13 @@ function seriesReport(){
  const errors=list.filter(id=>series.results[id]?.ok===false)
  const rows=list.map(id=>{
   const r=series.results[id]
-  return `<div class="vSeriesLine"><b>${exercises[id].title}</b><span>${!r?'À terminer':r.ok?'Réussi':visitDomains.filter((_,j)=>r[visitFields[j]]===false).join(' · ')}</span></div>`
+  return `<div class="vSeriesLine"><b>${exercises[id].title}</b><span>${!r?'À terminer':r.ok?'Réussi':[...visitDomains,'Hypothèse'].filter((_,j)=>r[visitFields[j]||'diagnosis']===false).join(' · ')}</span></div>`
  }).join('')
  show(`<div class="vSeries"><div class="vLabel">Bilan de la série</div><h2>${score} / ${list.length} cas réussis</h2>${rows}
  <div class="vButtons">${errors.length?visitBtn('Errors','Revoir mes erreurs ('+errors.length+')'):''}${visitBtn('More','Nouvelle série',errors.length?'secondary':'primary')}</div><button class="textlink" data-go="progres">Ma progression</button></div>`)
 }
 // Le comptoir propose un cas parmi les filtres actifs, sans en dévoiler la réponse.
-let waitingCase=24
+let waitingCase=11
 function waitingRoom(change=false){
  if(!seq.length)return ''
  if(!seq.includes(waitingCase)||change){

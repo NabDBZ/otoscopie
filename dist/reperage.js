@@ -33,7 +33,7 @@ function huntPage(){
  const [id,prompt]=list[index]
  hunt.done=false;hunt.tries=0;hunt.position=[50,50]
  const len=list.length
- show('<div class="overline">Repérage sur photo · '+(index+1)+' sur '+len+'</div><h2 id="spotQuestion">'+prompt+'</h2><div class="huntBody"><div class="board"><div class="spotImg" tabindex="0" role="group" aria-label="Déplacez la cible avec les flèches et validez avec Entrée" aria-describedby="spotQuestion"><img draggable="false" alt="Photo clinique à explorer" src="'+atlas[id][0]+'"><div class="markers"></div><div hidden class="loupe" style="background-image:url('+atlas[id][0]+')"></div><div class="focusPin" hidden></div></div></div><div class="huntCopy"><div class="huntCount">'+I('aim',19)+'<b>'+hunt.first+' / '+len+' au premier essai</b></div><progress value="'+index+'" max="'+len+'"></progress><div class="huntMsg" aria-live="polite"><p>Touchez le signe ou faites glisser la cible. Relâchez pour vérifier votre réponse.</p><small>Au clavier, utilisez les flèches puis Entrée. Vous avez deux essais.</small></div><button class="secondary" data-act="huntReveal">'+I('eye',17)+'Voir la correction</button><details><summary>Crédit du cliché</summary>'+credit(id)+'</details></div></div>','wide huntDialog')
+ show('<div class="overline">'+(hunt.caseId!=null?'Photo de comparaison · autre patient':'Repérage sur photo · '+(index+1)+' sur '+len)+'</div><h2 id="spotQuestion">'+prompt+'</h2><div class="huntBody"><div class="board"><div class="spotImg" tabindex="0" role="group" aria-label="Déplacez la cible avec les flèches et validez avec Entrée" aria-describedby="spotQuestion"><img draggable="false" alt="Photo clinique à explorer" src="'+atlas[id][0]+'"><div class="markers"></div><div hidden class="loupe" style="background-image:url('+atlas[id][0]+')"></div><div class="focusPin" hidden></div></div></div><div class="huntCopy"><div class="huntCount">'+I('aim',19)+'<b>'+(hunt.caseId!=null?'Exercice facultatif':hunt.first+' / '+len+' au premier essai')+'</b></div><progress value="'+index+'" max="'+len+'"></progress><div class="huntMsg" aria-live="polite"><p>Touchez le signe ou faites glisser la cible. Relâchez pour vérifier votre réponse.</p><small>Au clavier, utilisez les flèches puis Entrée. Vous avez deux essais.</small></div><button class="secondary" data-act="huntReveal">'+I('eye',17)+'Voir la correction</button><details><summary>Crédit du cliché</summary>'+credit(id)+'</details></div></div>','wide huntDialog')
  const box=$('.spotImg'),lens=$('.spotImg .loupe'),pin=$('.spotImg .focusPin')
  let pointer=null
  const move=p=>{
@@ -84,14 +84,27 @@ function markHunt(p){
  if(first)hunt.first++
  else hunt.missed.push(q)
  if(hit)hunt.found++
- state.spot=state.spot||{}
- state.spot[id]=first;save()
+ if(hunt.caseId!=null){
+  state.caseImages=state.caseImages||{}
+  state.caseImages[hunt.caseId]=first
+  if(visit?.id===hunt.caseId){visit.photo=first;if(state.pending?.id===visit.id)state.pending.photo=first;paintVisit('photo')}
+ }else{
+  state.spot=state.spot||{}
+  state.spot[id]=first
+ }
+ save()
  const correct=hit||zones[0]
  marks.innerHTML=(p&&!hit?badge(p,'miss'):'')+badge(correct,'target')
  $('.spotImg .loupe').hidden=true;$('.spotImg .focusPin').hidden=true
- $('.huntCount b').textContent=hunt.first+' / '+hunt.list.length+' au premier essai'
+ $('.huntCount b').textContent=hunt.caseId!=null?'Photo de comparaison':hunt.first+' / '+hunt.list.length+' au premier essai'
  $('.huntCopy progress').value=hunt.index+1
  msg.innerHTML='<div class="feedback '+(hit?'good':'hint')+'"><strong>'+I(hit?'check':'aim',17)+(hit?(first?'Bien repéré':'Trouvé avec l’indice'):'Le cercle vert indique le repère')+'</strong>'+atlas[id][1]+'</div>'
+ if(hunt.caseId!=null){
+  $('[data-act="huntReveal"]').outerHTML='<button class="primary" data-act="visitReturn">Reprendre la consultation</button>'
+  $('[data-act="visitReturn"]').focus({preventScroll:true})
+  msg.scrollIntoView({block:'nearest'})
+  return
+ }
  const last=hunt.index===hunt.list.length-1
  $('[data-act="huntReveal"]').outerHTML='<button class="primary" data-act="huntNext">'+(last?'Voir mon bilan':'Photo suivante')+'</button>'
  $('[data-act="huntNext"]').focus({preventScroll:true})

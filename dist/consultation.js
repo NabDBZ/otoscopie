@@ -31,12 +31,13 @@ function visitPortrait(id,talk){
 }
 function startSeries(ids){
  if(!ids.length)return
- series={ids:ids.slice(),results:{}}
+ series={ids:ids.slice(),results:{},key:Date.now()}
  seq=ids.slice()
  visit=null;delete state.pending;save()
  jump('cas/'+ids[0])
 }
 function visitResume(){
+ if(latestStudio())return latestStudio()
  const v=state.pending,c=exercises[v?.id]
  if(!c||v.step>3)return ''
  return `<div class="vResume"><div>${I('clock')}<span><b>${visitTitle(c)}</b> · ${visitStep(v)[1][visitStep(v)[0]]}${v.run?' · Série en cours':''}</span></div>${visitBtn('Resume','Reprendre','secondary',v.id)}</div>`
@@ -194,7 +195,7 @@ function visitAction(act,i){
  }
  if(act==='visitSpeak'){speakVisit();return}
  endVoice()
- if(act==='visitResume'){jump('cas/'+i);return}
+ if(act==='visitResume'){jump('capsule/'+i);return}
  if(act==='visitErrors'){modal.close();startSeries(series.ids.filter(id=>series.results[id]?.ok===false));return}
  if(act==='visitMore'){modal.close();startSeries(shuffle(exercises.map(c=>c.id).filter(id=>!series.ids.includes(id))).slice(0,5));return}
  const v=visit
@@ -278,7 +279,7 @@ function waitingRoom(change=false){
  return `<section class="vLobby">
  <div class="vPreview" aria-live="polite">${visitPortrait(id,true)}
  <div><div class="vCaption">Au comptoir · ${accompanied(id)?'Enfant':'Patient'} · ${c.age}</div><h2>« ${entretiens[id].opening} »</h2></div></div>
- <div class="vWelcomeButtons"><button class="primary" data-go="cas/${id}">${visitMessage}${state.pending?.id===id?'Reprendre le cas':'Mener la consultation'}</button>
+ <div class="vWelcomeButtons"><button class="primary" data-go="cas/${id}">${visitMessage}${savedStudio(id)&&!savedStudio(id).complete?'Reprendre le cas':'Mener la consultation'}</button>
  ${seq.length>1?visitBtn('Switch',I('shuffle',16)+'Autre situation','quiet'):''}</div></section>`
 }
 // Lecture facultative réservée à une voix française locale.

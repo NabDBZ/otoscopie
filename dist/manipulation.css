@@ -1,0 +1,69 @@
+/* Surface locale des gestes. Les contrôles restent ancrés à l'image 4:3. */
+.mhStage.earbox{
+ position:relative;isolation:isolate;overflow:hidden;flex:none;width:100%;height:auto;aspect-ratio:4/3;
+ background:#bd8e78;container-type:inline-size;cursor:default;user-select:none;-webkit-user-select:none;
+ -webkit-touch-callout:none;touch-action:none;outline-offset:-3px
+}
+.mhStage.earbox:after,.mhStage.earbox:before{display:none!important}
+.mhStage .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}
+.mhStage .oSigns{z-index:1;pointer-events:none}
+.mhStage .mhShade,.mhStage .mhLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.mhStage .mhShade{background:radial-gradient(ellipse 22% 29% at var(--mh-x) var(--mh-y),rgba(255,254,191,var(--mh-light)),rgba(255,236,159,.07) 64%,transparent),radial-gradient(ellipse 77% 90% at 49% 46%,transparent 49%,rgba(52,22,12,.19))}
+.mhStage .mhLines{fill:none;stroke:white;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1.5px #38130380)}
+.mhStage .mhPullLine{stroke-width:.48;stroke-dasharray:.74 1.16}
+.mhStage .mhRest{fill:#fff;stroke-width:.42}
+.mhStage .mhEntry{stroke-width:.45;opacity:.62;transition:opacity .2s}
+.mhStage .mhEntry circle{stroke-dasharray:3.5 3.41;stroke-dashoffset:1.75}
+.mhStage.mhPulled .mhEntry,.mhStage.mhBraced .mhEntry{opacity:1}
+.mhStage.mhAligned .mhEntry,.mhStage.mhPulled :is(.mhPullLine,.mhRest){opacity:0}
+.mhStage .mhPulse{opacity:0;stroke-width:.4}
+.mhStage.mhBraced .mhPulse{opacity:.5}
+.mhStage.mhBraced .mhPulse circle{animation:mhContact .65s ease-out both;transform-origin:center;transform-box:fill-box}
+.mhStage.mhBraced .mhPulse circle+circle{animation-delay:.12s}
+.mhStage .mhPoint,.mhStage .mhTip{
+ position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;
+ padding:0;display:grid;place-items:center;touch-action:none;cursor:grab;scale:1;
+ width:clamp(38px,9.2cqw,50px);height:auto;aspect-ratio:1;color:white;
+ -webkit-tap-highlight-color:transparent
+}
+.mhStage .mhPoint{border:2px solid #fff;background:#086c68;box-shadow:0 0 0 5px #ffffff4a,0 3px 10px #43231752}
+.mhStage .mhPoint svg{width:56%;height:auto;pointer-events:none}
+.mhStage .mhPoint:before,.mhStage .mhPoint:after,.mhStage .mhTip:before{content:'';position:absolute;border-radius:inherit;pointer-events:none}
+.mhStage .mhPoint:after{inset:-5px}
+.mhStage .mhPull:not([aria-pressed=true]):after{
+ border:1px solid white;animation:mhInvite 2.3s ease-in-out 3
+}
+.mhStage .mhBrace{background:#133c52e6}
+.mhStage .mhPoint[aria-pressed=true]{background:#00645d;border-color:#bcffed;box-shadow:0 0 0 4px #015a4b38,0 2px 7px #44200f40}
+.mhStage .mhPoint[aria-pressed=true]:before{
+ width:34%;height:34%;right:-7%;bottom:-5%;border:1px solid white;
+ background:#024d46 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10l4 4 8-9' stroke='%23fff' stroke-width='2.7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/82% no-repeat
+}
+.mhStage.mhBracing .mhBrace:not([aria-pressed=true]){background:#8d3722}
+.mhStage.earbox .instrument{
+ width:44%;height:auto;animation:none;transition:none;pointer-events:none;z-index:4;
+ filter:drop-shadow(1px 6px 5px rgba(36,15,7,.38));will-change:left,top
+}
+.mhStage .instrument svg{overflow:visible;pointer-events:none;transform-origin:0 22.142857%;will-change:transform}
+.mhStage .instrument svg>*:not(defs){pointer-events:visiblePainted;cursor:grab}
+.mhStage .instrument .tip{width:12%;border:1.75px solid #fffdcf;box-shadow:0 0 9px #ffec91,inset 0 0 8px #ffffc775}
+.mhStage .mhTip{width:clamp(34px,7.3cqw,48px);z-index:5;outline-offset:1px}
+.mhStage .mhTip:before{inset:0;box-shadow:none}
+.mhStage.mhReady .instrument .tip{border-color:#89ffe3;background:#84ebce39;box-shadow:0 0 0 3px #076b638f,inset 0 0 8px #e6ffed,0 0 17px #fff8b5}
+.mhStage.mhPivoting .instrument .tip{animation:mhContact .46s ease-out}
+.mhStage .mhPoint:focus-visible,.mhStage .mhTip:focus-visible{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 10px #034d66e6}
+.mhStage :is(button,.instrument svg *):active,.mhStage.mhDragging,.mhStage.mhDragging *{cursor:grabbing;scale:1}
+.mhStage.mhLocked{touch-action:auto}
+.mhStage.mhLocked :is(.mhLines,.mhShade,.instrument .tip){display:none}
+.mhStage.mhLocked .instrument{opacity:.44;filter:saturate(.4) drop-shadow(0 5px 6px #53271544)}
+.mhStage.mhLocked .instrument svg>*:not(defs){pointer-events:none;cursor:default}
+@keyframes mhInvite{0%{transform:scale(1);opacity:.9}66%,100%{transform:scale(1.52);opacity:0}}
+@keyframes mhContact{0%{opacity:0;scale:.72}30%{opacity:.96}100%{opacity:0;scale:1.45}}
+@media(hover:hover){
+ .mhStage .mhPoint:hover{background:#015454;box-shadow:0 0 0 5px #ffffff91,0 3px 15px #31230942}
+ .mhStage .mhTip:hover:before{border:1px dashed white}
+}
+@media(prefers-reduced-motion:reduce){
+ .mhStage *,.mhStage *:after,.mhStage *:before{animation:none!important;transition:none!important}
+ .mhStage .mhPulse{display:none}
+}

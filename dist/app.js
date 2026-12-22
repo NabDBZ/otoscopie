@@ -8,7 +8,7 @@ function filteredCases(){return exercises.filter(c=>(!filter.level||filter.level
 function casesPage(){
  let list=filteredCases()
  series=null;seq=list.map(c=>c.id)
- app.innerHTML=pageTitle('Cas cliniques','Interrogez le patient, manipulez le pavillon et explorez le champ de l’otoscope avant de proposer une hypothèse. Les 50 cas et les vues d’examen sont simulés. Les photos réelles servent à la comparaison.')+
+ app.innerHTML=pageTitle('Cas cliniques','Interrogez le patient, explorez son oreille et composez un plan de soins. Les 50 consultations sont simulées. Les clichés de comparaison proviennent d’autres patients.')+
  visitResume()+'<div id="waitingRoom">'+waitingRoom()+'</div><div class="filters">'+choose('group','Thème',opt('','Tous les thèmes',!filter.group)+[...'AMEDB'].map(k=>opt(k,groupNames[k],filter.group===k)).join(''))+
  choose('level','Niveau',levels.map((a,i)=>opt(i,a,filter.level===i)).join(''))+
  choose('status','État',Object.entries({'':'Tous les cas',s:'Favoris',w:'À revoir',n:'Non pratiqués',u:'Urgences',r:'Évaluation prioritaire'}).map(([k,v])=>opt(k,v,filter.status===k)).join(''))+
@@ -64,12 +64,14 @@ function resources(){
  '<div class="resource"><h2>Utilisation et limites</h2><p>Formation indépendante non accréditée, sans validation clinique externe. Le simulateur enseigne une direction et des repères. Il ne reproduit ni la résistance du conduit ni la profondeur d’insertion. Pratiquez sous supervision avant tout examen réel.</p><p>Les vues de consultation sont des schémas interactifs. La latéralité non précisée est choisie pour l’exercice. Le geste est adapté à l’âge, à la visibilité et à la tolérance. Une vue statique ne mesure pas la mobilité. Des résultats complémentaires peuvent provenir du dossier fictif. En cas d’urgence, l’examen est reconstitué après l’orientation.</p><p>Les décisions thérapeutiques évoquées dans les corrigés résument les guides cliniques. Elles ne confèrent aucune autorisation de diagnostic ou de prescription. Vérifiez votre champ d’exercice, vos compétences, les conditions en vigueur et vos protocoles locaux.</p><p>Les vignettes sont fictives. Les niveaux indiquent la difficulté de l’exercice, indépendamment de la gravité clinique. Les deux modèles externes sont des illustrations générées. Les 80 planches de l’atlas sont des photographies publiées, dont certaines présentent plusieurs vues ou le suivi d’un même patient. Les légendes décrivent la source et les constatations visibles.</p><p>Usage pédagogique non commercial. Conserver les crédits et liens de licence sur chaque vue agrandie. Ne pas modifier les planches ND ni retirer les filigranes. Voir les <a href="https://dermnetnz.org/image-licence" target="_blank">conditions de DermNet</a>.</p></div><div class="resource"><h2>Références</h2><p>Recherche documentaire du 21 décembre 2026. Consulter les versions courantes avant toute décision clinique.</p>'+sources.map((s,i)=>'<details><summary>'+s.title+'</summary><p>'+s.note+'</p><a class="textlink" target="_blank" rel="noopener" href="'+s.url+'">Consulter la source</a></details>').join('')+'</div>'
 }
 function render(){
- endVoice();stopDemo();restEar();lastVisual=''
+ closeStudio();endVoice();stopDemo();restEar();lastVisual=''
  if(modal.open)modal.close()
  sim.large=false;document.body.classList.remove('large');header()
  const [page,id]=location.hash.slice(1).split('/')
- if(page==='cas'&&id!==undefined)casePage(Number(id))
- else ({atlas:atlasPage,cas:casesPage,progres:progressPage,ressources:resources}[page]||simulation)()
+ if(page==='cas'&&id!==undefined)openStudio(Number(id))
+ else if(page==='capsule'&&id!==undefined)casePage(Number(id))
+ else if(page==='technique')simulation()
+ else ({atlas:atlasPage,cas:casesPage,progres:progressPage,ressources:resources}[page]||openStudio)()
  window.scrollTo(0,0)
 }
 function largeMode(){sim.large=!sim.large;document.body.classList.toggle('large',sim.large);$('.trainer').scrollTop=0}
@@ -85,6 +87,12 @@ document.onclick=e=>{
  const b=e.target.closest('[data-go],[data-act]');if(!b)return
  if(b.dataset.go){if(modal.open)modal.close();jump(b.dataset.go);return}
  const {act,code}=b.dataset,i=Number(b.dataset.id)
+ if(studio){
+  if(act==='studioRestart'){modal.close();studio.restart();return}
+  if(act==='visitSpeak'){studio.speak();return}
+  if(act==='visitReturn'){modal.close();$('[data-live="hunt"]')?.focus({preventScroll:true});return}
+  if(act==='scopeCompare'){comparePresentations(studio.c,i);return}
+ }
  if(act.startsWith('scope')){scopeAction(act,i);return}
  if(act.startsWith('visit')){visitAction(act,i);return}
  switch(act){
@@ -134,7 +142,7 @@ document.onclick=e=>{
  case 'review':caseFilter('w');break
  case 'saved':caseFilter('s');break
  case 'group':caseFilter('',code);break
- case 'version':sim.right=code[1]==='d';sim.baby=code[0]==='b';sim.step=0;cleanStep();jump('simulateur');break
+ case 'version':sim.right=code[1]==='d';sim.baby=code[0]==='b';sim.step=0;cleanStep();practiceChoice=40;jump('simulateur');break
  case 'clear':show('<h2>Effacer votre progression ?</h2><p>Les résultats et favoris enregistrés sur cet appareil seront supprimés.</p><div class="flex"><button class="secondary" data-act="close">Annuler</button><button class="primary" data-act="confirm">Effacer</button></div>');break
  case 'confirm':visit=null;series=null;state={cases:{},saved:[],sim:{}};sim.step=0;cleanStep();save();modal.close();progressPage();break
  }

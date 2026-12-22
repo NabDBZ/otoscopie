@@ -1,0 +1,57 @@
+/* Le cercle du champ et sa monture demeurent en place pendant tout le geste. */
+.vl-stage{
+ display:grid;place-items:center;width:100%;aspect-ratio:4/3;max-height:100%;isolation:isolate;
+ position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;
+ background:radial-gradient(ellipse at 47% 38%,#33556b 0%,#153649 50%,#0e293b 76%,#0e2436);
+}
+.vl-stage *{box-sizing:border-box}
+.vl-body{
+ width:73%;aspect-ratio:1;position:relative;border-radius:50%;
+ box-shadow:0 .2em .35em #0007,0 1em 1.9em #020e1ba8,0 0 .6em #0a1b31;
+ background:conic-gradient(from -32deg,#566f80,#a8c1c9 5%,#253749 14%,#132536 24%,#507082 35%,#29384a 41%,#0e1928 53%,#3b5969 66%,#101e2b 75%,#395468 86%,#8099a3 95%,#566f80);
+}
+.vl-body:before,.vl-body:after{content:"";position:absolute;pointer-events:none;border-radius:50%}
+.vl-body:before{
+ inset:.75%;background:repeating-conic-gradient(#040d1833 0deg 1deg,#acc6cd16 1deg 2deg),linear-gradient(145deg,#475d6b,#071726 59%,#263b4c);
+ box-shadow:inset 0 1px 3px #0009,0 0 0 1px #c7e7ed3d
+}
+.vl-body:after{
+ inset:3.95%;background:#050d15;box-shadow:0 1px 3px #c2d5df50,0 -2px 2px #06131f,inset 0 2px 6px #000;
+}
+.vl-ticks,.vl-reticle,.vl-index,.vl-focus,.vl-texture,.vl-ambient,.vl-lens,.vl-entry,.vl-path,.vl-path>svg,.vl-face>svg,.vl-face>img,.vl-shadow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vl-index{z-index:1}
+.vl-index:before{
+ content:"";display:block;position:absolute;inset:.65% 49.4% auto;width:1.2%;height:3.5%;border-radius:24%;
+ background:#8df4df;box-shadow:0 0 6px #00e5b7aa
+}
+.vl-glass{
+ background:#190e10;position:absolute;inset:5.7%;border-radius:50%;overflow:hidden;isolation:isolate;
+ -webkit-touch-callout:none;box-shadow:0 0 0 1px #859fad6b,0 0 2px #182733;z-index:2;cursor:default;
+}
+.vl-glass.vl-available{cursor:crosshair;touch-action:none}
+.vl-glass.vl-available:active{cursor:grabbing}
+.vl-glass:focus-visible{outline:3px solid #81edde;outline-offset:3px}
+.vl-face{position:absolute;top:0;left:-16.66667%;height:100%;width:133.33334%;transform-origin:50% 50%;pointer-events:none}
+.vl-face .vl-flip{transform:scaleX(-1)}
+.vl-focus{isolation:isolate}
+.vl-entry{background:radial-gradient(ellipse at center,#160b17 3%,#4c1a13ce 11%,#5c1e11b3 20%,#5e1b101a 38%,transparent 46%)}
+.vl-path{background:#381d19}
+.vl-texture{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='148'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.58' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h148v148H0z'/%3E%3C/svg%3E");
+ mix-blend-mode:soft-light;opacity:.34
+}
+.vl-ambient{
+ background:radial-gradient(ellipse at 46% 43%,#fff6dc6e,transparent 49%,#20060561 80%);
+ inset:-16%;height:132%;width:132%
+}
+.vl-shadow{background:radial-gradient(circle at 49% 48%,transparent 34%,#250e1112 47%,#18091263 60%,#060413 72%)}
+.vl-lens{
+ border-radius:50%;inset:-4%;width:108%;height:108%;
+ background:radial-gradient(ellipse at center,transparent 60%,#21041317 63%,#06111d94 66%,#071724 68%),
+ linear-gradient(137deg,#deedff40 8%,#e7f9ff04 24%,transparent 38%,transparent 76%,#e6f9ff28 91%)
+}
+.vl-reticle{opacity:0;transition:opacity .2s,color .2s;color:#fff;filter:drop-shadow(0 1px 1px #0007)}
+.vl-ready .vl-reticle{opacity:.8}
+.vl-found .vl-reticle{opacity:1;color:#91ffe4;filter:drop-shadow(0 1px 1px #05392d);transform:scale(1.45)}
+@media(prefers-reduced-motion:no-preference){.vl-reticle{transition:opacity .16s,transform .22s ease-out,color .2s}}
+@media(prefers-reduced-motion:reduce){.vl-reticle{transition:none}}

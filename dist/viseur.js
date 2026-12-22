@@ -21,21 +21,51 @@ function mountLens(root,config,onChange=()=>{}){
   skull:[40,49,'Liquide clair à l’oreille']
  }
  const p=externalSpots[c.kind]
- const target=outside&&p?[side*(p[0]-50)/29,(p[1]-37.5)/18,p[2]]:oFocusPoint(c,e)
+ const illustrationTarget=outside&&p?[side*(p[0]-50)/29,(p[1]-37.5)/18,p[2]]:oFocusPoint(c,e)
  const model=typeof config.baby==='boolean'?config.baby:infantCase(c.id)
  const initial=config.initial||{}
  let dead=false,frame=0,last=0,previousAxis=null,pinch=null
  const points=new Map()
- const state={x:0,y:0,light:100,zoom:1,visible:false,hit:false,label:''}
- const pose={traction:0,brace:0,alignment:0,tipX:restX,tipY:53,open:0}
+ const base=clinicalPhoto(c.id,e.side)
+ const alternate=base.other?clinicalPhoto(c.id,e.side,true):null
+ const idealY=model?1:config.child?-.2:-1
+ const passive=outside||noTouchCase(c.id)
+ const state={x:0,y:0,light:100,zoom:1,visible:false,hit:false,label:'',mode:'photo',failed:false}
+ const pose={traction:0,brace:0,alignment:0,tipX:restX,tipY:53,open:0,pullX:1,pullY:idealY}
+ const reference=()=>state.mode==='second'&&alternate?alternate:base
+ // Une traction imparfaite modifie la ligne de visée même si le manche
+ // ne bouge pas. L'écart de la pointe est mesuré sur le modèle externe.
+ function offset(p){
+  if(passive)return [0,0]
+  const dx=side*(1-p.pullX)*.31+(p.tipX-(right?60:40))*.018
+  const dy=(p.pullY-idealY)*.19+(p.tipY-48)*.016
+  const n=Math.max(1,Math.hypot(dx,dy)/.24)
+  return [dx/n,dy/n]
+ }
+ function currentTarget(){
+  if(state.mode==='schema')return illustrationTarget
+  const [x,y,label]=reference().target
+  const pt=toLensCoordinates(x,y,offset(pose))
+  return [pt.x,pt.y,label]
+ }
+ const position=()=>framePosition(reference(),state,offset(pose))
+ function pointAt(u,v){
+  const {sx,sy,range,u:cx,v:cy}=reference()
+  return setState(toLensCoordinates((u-cx)*sx/range,(v-cy)*sy/range,offset(pose)),'user')
+ }
  const snapshot=()=>({...state})
- const keys=['x','y','light','zoom','traction','brace','alignment','tipX','tipY','open']
+ const keys=['x','y','light','zoom','traction','brace','alignment','tipX','tipY','open','pullX','pullY']
  const motion=()=>({...state,...pose})
  function update(data){
   const x=valid(data.x,state.x),y=valid(data.y,state.y),len=Math.max(Math.hypot(x,y),1)
   state.x=x/len;state.y=y/len
   state.light=fit(valid(data.light,state.light),65,135)
   state.zoom=fit(valid(data.zoom,state.zoom),1,2)
+  if(data.failed)state.failed=true
+  if(state.failed||data.mode==='schema')state.mode='schema'
+  else if(data.mode==='second'&&alternate)state.mode='second'
+  else if(data.mode==='photo'||data.mode==='second')state.mode='photo'
+  const target=currentTarget()
   state.hit=!!(state.visible&&target&&Math.hypot(state.x-target[0],state.y-target[1])<.15)
   state.label=state.hit?target[2]:''
  }
@@ -76,6 +106,7 @@ function mountLens(root,config,onChange=()=>{}){
     <div class="vl-focus">
      <div class="vl-face"><img alt="" draggable="false" class="${right?'vl-flip':''}" src="${model?'bebe':'adulte'}.png">${local(externalSigns(c,e))}</div>
      ${outside?'':`<div class="vl-entry"></div><div class="vl-path">${anatomy()}</div>`}
+     ${base.layer}${alternate?.layer||''}
     </div>
     <div class="vl-texture"></div>
     <div class="vl-ambient"></div>
@@ -94,6 +125,39 @@ function mountLens(root,config,onChange=()=>{}){
  const zoom=byId('oZoom'),glint=byId('oGlint')
  const layers=outside?[]:[['oOuter',28],['oDepthShadow',85],['oDeep',c.kind==='wax'?119:140],['oWallLayer',88],['oNear',65]].map(([n,d])=>[byId(n),d])
 
+ const photos=[...root.querySelectorAll('.vl-real')].map(wrapper=>{
+  const img=wrapper.querySelector('img')
+  img.onerror=()=>{if(!dead&&img.getAttribute('src')===reference().src)setState({failed:true,snap:true},'api')}
+  return {wrapper,img,gate:wrapper.querySelector('.vl-aperture'),film:wrapper.querySelector('.vl-film')}
+ })
+ function photograph(){
+  const chosen=state.mode==='schema'?-1:state.mode==='second'?1:0
+  for(let i=0;i<photos.length;i++){
+   const hide=chosen!==i||live.open<.001
+   if(photos[i].wrapper.hidden!==hide)photos[i].wrapper.hidden=hide
+  }
+  if(path&&path.hidden!==(chosen!==-1))path.hidden=chosen!==-1
+  host.classList.toggle('vl-photo',chosen!==-1&&live.open>.01)
+  if(chosen===-1||live.open<.001)return 0
+  const {wrapper,film,gate,img}=photos[chosen]
+  if(img.complete&&!img.naturalWidth&&img.currentSrc){img.onerror();return 0}
+  const {open,traction,alignment,pullX,pullY}=live
+  const delta=offset(live)
+  const {u,v,scale,tx,ty}=framePosition(reference(),live,delta)
+  // Translation dans le plan de la photographie, sans déformation du
+  // tympan. L'iris s'ouvre avec le geste et occulte les bords hors axe.
+  const strain=passive?0:fit(1.18*(1-traction)+1.14*(1-alignment)+.38*(1-pullX)+.22*Math.abs(pullY-idealY))
+  const shiftX=fit(50-22*delta[0]-5.8*tx,28,72),shiftY=fit(50-27*delta[1]-5.8*ty,28,72)
+  const rx=rounded((57-22*strain-6*Math.abs(tx))*open)
+  const ry=rounded((56-28*strain-6*Math.abs(ty))*open)
+  const px=rounded(shiftX),py=rounded(shiftY)
+  const k=rounded(scale*(1+.045*(1-open)))
+  wrapper.style.clipPath=`ellipse(${rounded(open*55)}% ${rounded(open*53)}% at ${px}% ${py}%)`
+  wrapper.style.opacity=String(rounded(fit(open*2)))
+  gate.style.setProperty('--aperture',`radial-gradient(ellipse ${rx}% ${ry}% at ${px}% ${py}%, transparent 47%, rgba(4,2,3,.09) 71%,rgba(4,2,3,.50) 88%,#040203 100%)`)
+  film.style.transform=`scale(${k}) translate3d(${rounded(-100*u)}%,${rounded(-100*v)}%,0)`
+  return strain
+ }
  // Projection locale de chaque plan. La paroi et le premier plan se déplacent
  // moins que le fond. La mire reste le centre optique à tous les grossissements.
  function project(x,y,z){
@@ -123,17 +187,18 @@ function mountLens(root,config,onChange=()=>{}){
    const dy=fit(ty*scale,-(scale-1)/2,(scale-1)/2)
    face.style.transform=`translate3d(${rounded(dx*100)}%,${rounded(dy*100)}%,0) scale(${rounded(scale)})`
   }
+  const strain=photograph()
   if(!outside){
    const ox=fit(50-aimX*38,0,100),oy=fit(50-aimY*36,0,100)
    entry.style.opacity=String(rounded(a*(1-open)))
    entry.style.transform=`translate(${rounded(ox-50)}%,${rounded(oy-50)}%) scale(${rounded(.31+.69*t)} ${rounded(.24+.6*near)})`
    path.style.clipPath=`circle(${rounded(51*open)}% at ${rounded(ox+(50-ox)*open)}% ${rounded(oy+(50-oy)*open)}%)`
    path.style.opacity=String(rounded(fit(open*2.2)))
-   if(open>0)project(x,y,z)
+   if(open>0&&state.mode==='schema')project(x,y,z)
   }
   const bloom=light/100
-  const fuzz=outside?0:fit((1-open)*(.62+.6*a-.48*brace))
-  const brightness=bloom*(outside?.65+.35*open:.74+.14*near+.12*open)
+  const fuzz=outside?0:fit((1-open)*(.62+.6*a-.48*brace)+.44*strain)
+  const brightness=bloom*(1-.16*strain)*(outside?.65+.35*open:.74+.14*near+.12*open)
   focus.style.filter=`brightness(${rounded(brightness)})${fuzz>.005?' blur('+rounded(fuzz*2.5)+'px)':''}`
   ambient.style.transform=`translate(${rounded(-panX*9)}%,${rounded(-panY*9)}%)`
   ambient.style.opacity=String(rounded(fit(.58+.33*(bloom-1)-.12*open)))
@@ -191,18 +256,21 @@ function mountLens(root,config,onChange=()=>{}){
   pose.tipX=fit(valid(m.tipX,ready?(right?60:40):restX),0,100)
   pose.tipY=fit(valid(m.tipY,ready?48:53),0,100)
   pose.brace=Number(m.brace??ready)
+  pose.pullX=fit(valid(m.pullX,1),-1,1)
+  pose.pullY=fit(valid(m.pullY,idealY),-1,1)
   pose.open=Number(ready)
   state.visible=ready
   if(!ready){points.clear();pinch=null}
   glass.setAttribute('aria-disabled',String(!ready))
   glass.classList.toggle('vl-available',ready)
-  const prevX=state.x,prevY=state.y
+  const prevX=state.x,prevY=state.y,prevHit=state.hit
   update(drive?{x:axis[0],y:axis[1]}:{})
   schedule(m.snap)
-  if(was!==ready||state.x!==prevX||state.y!==prevY)onChange(snapshot(),'api')
+  if(was!==ready||prevHit!==state.hit||state.x!==prevX||state.y!==prevY)onChange(snapshot(),'api')
   return snapshot()
  }
  function focusDetail(){
+  const target=currentTarget()
   if(dead||!state.visible||!target)return null
   return setState({x:target[0],y:target[1]},'api')
  }
@@ -254,5 +322,5 @@ function mountLens(root,config,onChange=()=>{}){
  }
  glass.setAttribute('aria-disabled','true')
  paint()
- return {set:patch=>setState(patch||{},'api'),snapshot,updateHandling,focusDetail,destroy}
+ return {set:patch=>setState(patch||{},'api'),snapshot,updateHandling,focusDetail,pointAt,reference,position,destroy}
 }

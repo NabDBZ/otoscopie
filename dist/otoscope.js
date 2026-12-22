@@ -331,12 +331,31 @@ function comparePresentations(c,index){
  const surface=exteriorCase(id)||id===30
  const figure=surface?`<div class="oSkin"><img class="scene ${e.side==='D'?'reverse':''}" src="${oPicture(p)}" alt="">${externalSigns(p,e)}</div>`:opticField(p,e)
  const unique=figure.replace(/id="o/g,'id="sampleO').replace(/url\(#o/g,'url(#sampleO')
+ const specimen=clinicalPhoto(id,e.side)
+ const key=id===30?'D13':specimen.code
  const context=id===4?'Douleur empêchant le sommeil depuis trois jours et fièvre à 39,4 °C.':surface?p.outside:p.wall
  show(`<div class="oExamples"><div class="vLabel">Comparaison pédagogique</div><h2>${title}</h2>
  <p>Ces cas sont distincts. L’aspect seul ne détermine ni la gravité ni l’urgence.</p>
  <div class="oChoice">${items.map(([,name],n)=>`<button class="secondary" data-act="scopeCompare" data-id="${n}" aria-pressed="${n===j}">${name}</button>`).join('')}</div>
- <div class="oExample"><div class="oSample" aria-hidden="true">${unique}</div>
- <div aria-live="polite"><h3>${label}</h3><p>${context}</p><p>${p.deep}</p><b>${p.choices[0]}</b></div></div>
+ <div class="oCompareViews">
+  <div><div class="oCompareHeading">Photo clinique · ${key}</div>
+   ${id===30?'<img class="oUncut" src="'+lensSources[key][0]+'" alt="Lésion du pavillon">':'<div id="oCompareLens"></div>'}
+   ${id===30?'':`<div class="oSeek"><button class="textlink" type="button" id="oSeekTarget">${I('aim',17)} Cibler</button><button class="textlink" type="button" id="oSeekCenter">Recentrer</button></div>`}
+  </div>
+  <div><div class="oCompareHeading">Schéma du cas</div><div class="oSample" aria-hidden="true">${unique}</div></div>
+ </div>
+ <div class="oCompareText" aria-live="polite"><h3>${label}</h3><p>${context} ${p.deep}</p><b>${p.choices[0]}</b><p>${id===30?'Exemple de dermatite du pavillon. L’allergène ne peut pas être identifié sur la photo.':specimen.note}</p>
+  ${clinicalCredit(key)}</div>
  <button data-act="close" class="primary">Revenir au cas</button></div>`,'wide')
+ if(id!==30){
+  const area=$('#oCompareLens',modal)
+  const mirror=mountLens(area,{c:p,e},s=>{
+   if(s.failed)$('.oCompareHeading',modal).textContent='Photo indisponible · schéma'
+   else $('.oCompareHeading',modal).textContent=s.hit?s.label:'Photo clinique · '+key
+  })
+  mirror.updateHandling({ready:true,snap:true})
+  $('#oSeekTarget',modal).onclick=()=>mirror.focusDetail()
+  $('#oSeekCenter',modal).onclick=()=>mirror.set({x:0,y:0,zoom:1})
+ }
  if(index>=0)$('.oChoice [aria-pressed="true"]')?.focus({preventScroll:true})
 }

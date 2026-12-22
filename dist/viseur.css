@@ -55,3 +55,23 @@
 .vl-found .vl-reticle{opacity:1;color:#91ffe4;filter:drop-shadow(0 1px 1px #05392d);transform:scale(1.45)}
 @media(prefers-reduced-motion:no-preference){.vl-reticle{transition:opacity .16s,transform .22s ease-out,color .2s}}
 @media(prefers-reduced-motion:reduce){.vl-reticle{transition:none}}
+
+/* Plan photographique local. Seuls le champ et l'éclairage varient. */
+.vl-real,.vl-aperture,.vl-aperture::after{
+ position:absolute;inset:0;overflow:hidden;pointer-events:none;
+}
+.vl-real{background:#040203;isolation:isolate}
+.vl-real[hidden],.vl-path[hidden]{display:none!important}
+.vl-aperture::after{content:"";background:var(--aperture)}
+.vl-film{
+ position:absolute;left:50%;top:50%;transform-origin:0 0;
+ overflow:hidden;backface-visibility:hidden;isolation:isolate;
+ -webkit-mask-image:radial-gradient(ellipse closest-side,#000 80%,#000e 89%,transparent 100%);
+ mask-image:radial-gradient(ellipse closest-side,#000 80%,#000e 89%,transparent 100%)
+}
+.vl-film>img{position:absolute;max-width:none;max-height:none;display:block;object-fit:fill;pointer-events:none}
+.vl-photo .vl-texture,.vl-photo .vl-ambient{display:none}
+.vl-photo .vl-lens{background:radial-gradient(ellipse at center,transparent 58%,#07060a2b 62%,#06080ee0 66%,#090d14 68%)}
+.vl-photo .vl-shadow{background:radial-gradient(circle,transparent 52%,#040205 76%)}
+.vl-photo .vl-reticle{opacity:.67;filter:drop-shadow(0 0 1px #000)}
+.vl-photo.vl-found .vl-reticle{opacity:1}

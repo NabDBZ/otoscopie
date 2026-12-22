@@ -2,7 +2,7 @@
 // Le patient fictif, le plan et les résultats appartiennent au même cas.
 let studio=null,firstLiveVisit=true,practiceChoice=40
 const practiceBank=[
- ['Tympan et oreille moyenne',[[40,'Normal'],[0,'Rougeur'],[1,'Bombement discret'],[2,'Bombement net'],[5,'Perforation']]],
+ ['Tympan et oreille moyenne',[[40,'Normal'],[0,'Rougeur'],[1,'Bombement discret'],[2,'Bombement net'],[4,'Symptômes sévères'],[5,'Perforation']]],
  ['Liquide et pression',[[12,'Rétraction'],[10,'Niveau liquide'],[11,'Bulles'],[17,'Liquide persistant'],[14,'Tube']]],
  ['Conduit auditif',[[20,'Rougeur diffuse'],[21,'Œdème partiel'],[22,'Conduit fermé'],[25,'Amas cotonneux'],[7,'Cérumen']]],
  ['Peau et pavillon',[[30,'Lobe'],[31,'Contour du casque'],[32,'Squames'],[36,'Œdème étendu'],[38,'Pus et squames']]],
@@ -197,6 +197,10 @@ class ClinicalStudio{
     <div class="stOptLabel" aria-live="polite"></div>
     <div id="stCamera"></div>
    </section></div>
+   <div class="stFilmBar">
+    <div class="stFilmHint"></div>
+    <div id="stFilmMode"></div>
+   </div>
    <div class="stMix">
     <div class="stAssist"></div>
     <div class="stKnobs">
@@ -208,7 +212,7 @@ class ClinicalStudio{
    <div class="stDirect">${liveAxis()}<div class="stAdvice" aria-live="polite"></div><div class="stRest"></div></div>
    <div class="stTransport">
     <div id="stSafetyLine"></div><div class="stGlassTools">
-     ${liveButton('rim','Paroi','stMini')}${liveButton('center','Centre','stMini')}${liveButton('upper','Haut','stMini')}
+     ${liveButton('rim','Bord','stMini')}${liveButton('center','Centre','stMini')}${liveButton('upper','Haut','stMini')}
      ${liveButton('capture',I('photo',17)+'Mémoriser','stFreeze')}
     </div>
    </div>
@@ -216,14 +220,14 @@ class ClinicalStudio{
  }
  practiceFloor(){
   return `<section class="stReading"><div id="stPracticeRead"></div><div id="stPracticeLink"></div></section>
-   <div class="stPracticeEnd"><span>Le geste et les signes sont schématisés. L’angle et la profondeur ne sont pas mesurés.</span><a href="#technique">Réviser les gestes séparément</a></div>
+   <div class="stPracticeEnd"><span>Les photos montrent des patients différents. La visée et l’éclairage sont simulés. Le côté et l’âge choisis s’appliquent au modèle de pratique.</span><a href="#technique">Réviser les gestes séparément</a></div>
    ${featured()}`
  }
  caseFloor(){
-  return `<section class="stReview" id="stReview"><div class="stNotes"><div class="stBlockTitle">${I('eye')}Observations</div><div id="stObservations"></div></div>
+  return `<section class="stReview" id="stReview"><div class="stNotes"><div class="stBlockTitle">${I('eye')}Observations du cas</div><div id="stObservations"></div></div>
    <div class="stConclusion"><div class="stBlockTitle">${I('case')}Impression clinique</div><div id="stReason"></div></div></section>
    <div id="stCare"></div><div id="stReport" aria-live="polite"></div>
-   <div class="stPracticeEnd">Cas fictif. Le viseur montre une reconstruction pédagogique. Les photos cliniques sont indépendantes.<button class="textlink" data-go="ressources">Références et limites</button></div>`
+   <div class="stPracticeEnd">Les signes du dossier fictif complètent la photo de référence. La gravité dépend aussi de l’histoire et des symptômes.<button class="textlink" data-go="ressources">Références et limites</button></div>`
  }
  connect(start=null,view=null){
   this.pause()
@@ -252,8 +256,15 @@ class ClinicalStudio{
   $('.stPlayback').hidden=locked
   $('.stTransport').classList.toggle('stNoDemo',locked)
   $('#stSafetyLine').innerHTML=this.waiting?'':`<span>${I('info',16)}${this.noTouch?'Reconstitution sans manipulation. '+(exteriorCase(this.id)?'Inspection externe uniquement.':'Ne pas forcer le passage.'):this.isCase?oSafety(c):'Sur un patient, arrêtez dès qu’il bouge, que la douleur est vive ou qu’une résistance apparaît.'}</span>`
+  $('.stFilmBar').hidden=this.waiting
+  const modes=[['photo',this.id===49?'Dossier':this.id===23?'Photo 1':'Photo clinique']]
+  if(lensCases[this.id][3])modes.push(['second','Photo 2'])
+  modes.push(['schema',this.id===49?'Pavillon · schéma':'Schéma'])
+  $('#stFilmMode').innerHTML=liveSegment('view',modes,'photo','Image du viseur')+
+   liveButton('original',I('expand',16)+'Cliché entier','stOpenOriginal')+
+   (extraExternal[this.id]?liveButton('outer',I('ear',16)+'Pavillon','stOpenOriginal'):'')
   this.rig=mountHandling($('#stHandling'),{c,e:{side:d.side},baby:this.baby,child:this.child,locked,initial:start||undefined},(s,src)=>this.handChanged(s,src))
-  this.lens=mountLens($('#stLens'),{c,e:{side:d.side},baby:this.baby,initial:view||undefined},(s,src)=>this.lensChanged(s,src))
+  this.lens=mountLens($('#stLens'),{c,e:{side:d.side},baby:this.baby,child:this.child,initial:view||undefined},(s,src)=>this.lensChanged(s,src))
   this.motion=this.rig.snapshot()
   this.lens.updateHandling(this.noTouch&&!this.waiting?{...this.motion,ready:true,traction:1,alignment:1,brace:true}:this.motion)
   this.opt=this.lens.snapshot()
@@ -291,7 +302,7 @@ class ClinicalStudio{
   if(!this.noTouch&&!this.waiting)traceAxis(m,this.c)
   const traction=m.traction>=.72,brace=m.brace,aim=m.alignment>=.72
   const ready=this.ready
-  const tipState=[traction,brace,aim,ready,this.waiting,this.moving,this.running,this.d.side,l.hit,l.label,this.noTouch].join('|')
+  const tipState=[traction,brace,aim,ready,this.waiting,this.moving,this.running,this.d.side,l.hit,l.label,this.noTouch,l.mode,l.failed,this.d.checked].join('|')
   if(this.shown!==tipState){
    this.shown=tipState
    for(const [a,ok] of [['pull',traction],['brace',brace],['aim',aim]]){
@@ -301,6 +312,7 @@ class ClinicalStudio{
    let title,tip
    if(this.waiting){title='Orientation immédiate';tip='L’examen reste en attente jusqu’à l’activation de la prise en charge.'}
    else if(this.moving){title='Geste interrompu';tip='Le spéculum a été retiré. Réinstallez le patient et vérifiez qu’il est prêt avant de reprendre.'}
+   else if(this.id===49){title='Après le transfert';tip='Consultez le cliché comparatif du dossier ou le schéma externe. Aucun geste sur cette oreille.'}
    else if(this.noTouch){title=exteriorCase(this.id)?'Inspection externe':'Examen sans contact';tip='Faites glisser la vue dans le viseur. Aucun geste dans le conduit.'}
    else if(!traction){
     title='Mobilisez le pavillon'
@@ -308,10 +320,26 @@ class ClinicalStudio{
     tip+=' Ici, l’arrière est à '+(this.d.side==='G'?'droite.':'gauche.')
    }else if(!brace){title='Stabilisez la main';tip='Touchez la main sur la joue pour créer un appui. Maintenez la traction sans pincer.'}
    else if(!aim){title='Visez l’entrée du conduit';tip='Tenez le manche comme un crayon de la main '+sideLabel(this.d.side)+'. Glissez la pointe derrière le tragus, sous contrôle visuel.'}
-   else{title='Explorez le champ';tip='Orientez le manche ou balayez le viseur pour inspecter le centre et les parois. Le zoom reste optique.'}
+   else{title='Explorez le champ';tip='Orientez le manche ou balayez le viseur pour inspecter le centre et les parois. Le zoom ne fait pas avancer la pointe.'}
    $('.stAdvice').innerHTML=`<strong>${title}</strong> ${tip}`
-   $('.stOptLabel').textContent=this.waiting?'':ready?(l.hit&&l.label?l.label:limitCase(this.id)?'Champ limité · schéma':exteriorCase(this.id)?'Pavillon · schéma':'Champ simulé'):this.moving?'Examen arrêté':'Vue d’approche'
+   $('.stOptLabel').textContent=this.waiting?'':ready?(l.hit&&l.label?l.label:photographicField(this.id,l.mode)):this.moving?'Examen arrêté':'Vue d’approche'
    $('.stOptLabel').classList.toggle('found',!!(ready&&l.hit))
+   for(const b of $$('#stFilmMode [data-live="view"]')){
+    b.setAttribute('aria-pressed',String(b.dataset.value===l.mode))
+    b.disabled=this.waiting||l.failed&&b.dataset.value!=='schema'
+   }
+   const original=$('[data-live="original"]')
+   original.disabled=!ready||l.failed||l.mode==='schema'
+   original.title=original.disabled?'Alignez le viseur en mode photo pour consulter le cliché entier':'Vue complète, source et licence'
+   const outer=$('[data-live="outer"]')
+   if(outer)outer.disabled=this.waiting
+   const ref=this.lens.reference()
+   const exception=[5,6,22,23,30,35,36,37,38,41,44,49].includes(this.id)
+   const hint=l.failed?'Photo indisponible. Le schéma reste accessible.':
+    l.mode==='schema'?'Illustration du scénario. La position exacte des repères peut différer du cliché.':
+    !ready?'La photo apparaît lorsque le champ est aligné et la main en appui.':
+    exception||!this.isCase||this.d.checked?ref.note:'Le côté et la gravité se rapportent au cas. Utilisez le schéma pour compléter la photo.'
+   $('.stFilmHint').innerHTML=(l.mode!=='schema'&&ready?'<b>Autre patient · '+ref.code+'</b> ':'')+hint
    for(const b of $$('.stGlassTools button,.stTarget'))b.disabled=!ready
    for(const k of ['#stLight','#stZoom'])$(k).disabled=this.waiting||this.moving
    const withdraw=$('[data-live="withdraw"]')
@@ -446,7 +474,7 @@ class ClinicalStudio{
  }
  practiceText(){
   const item=this.item,c=this.c
-  $('#stPracticeRead').innerHTML=`<b>${I('eye',18)} À observer</b><p>${c.outside||c.wall} ${c.deep}</p>`
+  $('#stPracticeRead').innerHTML=`<b>${I('eye',18)} Signes du scénario</b><p>${[c.outside,c.wall,c.deep].filter(Boolean).join(' ')}</p>`
   $('#stPracticeLink').innerHTML=`<span>Cas associé · ${item.age}</span><button class="primary" data-go="cas/${c.id}">${visitMessage}Mener la consultation</button>`
  }
  switchTo(action,value){
@@ -462,7 +490,7 @@ class ClinicalStudio{
    if(!this.isCase)sim.right=value==='D'
    toast('Oreille '+sideLabel(value)+' · '+(this.noTouch?'vue sans contact':'nouveau spéculum'))
   }
-  this.connect()
+  this.connect(null,{mode:this.opt?.mode||'photo'})
   this.schedule()
  }
  drawChat(latest=-1){
@@ -510,7 +538,7 @@ class ClinicalStudio{
     <div class="stAnswer ${d.dx===0?'stCorrect':'stRevise'}">${I(d.dx===0?'check':'bulb',18)}<div><b>${d.dx===0?'Hypothèse étayée':'Hypothèse à revoir'}</b><p>${this.c.choices[0]}</p></div></div>
     <div class="stAnswer ${d.key===0?'stCorrect':'stRevise'}">${I(d.key===0?'check':'bulb',18)}<div><b>${this.t.clues[0]}</b><p>${this.t.reason}</p></div></div>
     <details><summary>Revoir mon raisonnement</summary><p>Votre hypothèse initiale · ${this.c.choices[d.dx]}</p><p>Indice choisi · ${this.t.clues[d.key]}</p><p>${this.item.q}</p></details>
-    <div class="stClinicalTools">${liveButton('compare',I('compare',18)+'Comparer les aspects','textlink')}${liveButton('real',I('photo',18)+'Photo réelle','textlink')}${liveButton('hunt',I('aim',17)+'Repérage photo','textlink')}</div>
+    <div class="stClinicalTools">${liveButton('compare',I('compare',18)+'Comparer les aspects','textlink')}${liveButton('real',I('photo',18)+'Atlas de comparaison','textlink')}${liveButton('hunt',I('aim',17)+'Repérage photo','textlink')}</div>
     ${sourcePanel(caseRefs[this.item.group])}
    </div>`:
    `<p>Reliez les observations au motif de consultation. Vous pourrez modifier vos choix avant de les vérifier.</p>
@@ -536,7 +564,7 @@ class ClinicalStudio{
   for(const s of this.both?['D','G']:[d.side]){
    const flags=d.exam[s]
    const external=exteriorCase(this.id)
-   const names=external?['Pavillon','Limites de l’inspection']:['Paroi du conduit',limitCase(this.id)?'Limites de la vue':'Fond du champ']
+   const names=this.id===49?['Précautions','Dossier après transfert']:external?['Pavillon','Limites de l’inspection']:['Paroi du conduit',limitCase(this.id)?'Limites de la vue':'Fond du champ']
    const desc=[this.c.wall,this.c.deep]
    lines.push(`<div class="stSideNotes"><div><b>Oreille ${sideLabel(s)}</b>${this.both&&s!==d.side?liveButton('side','Examiner','textlink',s):''}</div>
     ${names.map((name,n)=>{
@@ -556,7 +584,7 @@ class ClinicalStudio{
   const enough=this.examined&&!this.waiting
   form.hidden=!enough
   const asked=this.urgent||d.asked.length===2
-  hint.innerHTML=this.waiting?'Activez la prise en charge sans attendre.':!enough?'Explorez le centre et la paroi '+(this.both?'des deux oreilles.':'dans le viseur.'):!asked?liveButton('talk','Compléter l’entretien avec le patient','textlink'):''
+  hint.innerHTML=this.waiting?'Activez la prise en charge sans attendre.':!enough?'Explorez le centre et le bord '+(this.both?'des deux oreilles.':'dans le viseur.'):!asked?liveButton('talk','Compléter l’entretien avec le patient','textlink'):''
   hint.hidden=!hint.innerHTML
   for(const b of $$('.stPick'))b.setAttribute('aria-pressed',String(d.key===+b.dataset.value))
   $('.stSelected').textContent=d.dx==null?'':this.c.choices[d.dx]
@@ -565,7 +593,7 @@ class ClinicalStudio{
  verify(){
   const d=this.d
   if(!this.isCase||this.waiting||!this.examined||d.dx==null||d.key==null||d.checked||(!this.urgent&&d.asked.length!==2))return
-  d.checked=true
+  d.checked=true;this.indicate()
   this.care.unlock()
   this.drawCase()
   this.result()
@@ -611,10 +639,12 @@ class ClinicalStudio{
  capture(){
   if(!this.ready)return
   this.intervene()
-  const {x,y,zoom,light,hit,label}=this.opt
+  const {x,y,zoom,light,hit,label,mode}=this.opt
   const s=this.d.side
-  const what=hit&&label?label:Math.hypot(x,y)>.60?'Paroi':y<-.3?'Région supérieure':'Centre'
-  this.d.notes.unshift({x,y,zoom,light,side:s,what,id:this.id,baby:this.baby})
+  const what=hit&&label?label:Math.hypot(x,y)>.60?'Bord du champ':y<-.3?'Région supérieure':'Centre'
+  const {pullX,pullY,tipX,tipY,alignment,traction,axisX,axisY}=this.motion
+  const handle=this.noTouch?null:{pullX,pullY,tipX,tipY,alignment,traction,axisX,axisY,brace:true}
+  this.d.notes.unshift({x,y,zoom,light,mode,handle,side:s,what,id:this.id,baby:this.baby,child:this.child})
   this.d.notes.length=Math.min(this.d.notes.length,5)
   this.paintCaptures();this.persist()
   const el=$('#stCamera')
@@ -628,12 +658,12 @@ class ClinicalStudio{
   this.lastCaptures=key
   wrap.hidden=!this.d.notes.length
   wrap.innerHTML=!this.d.notes.length?'':`<div class="stGalleryTitle"><b>Vues mémorisées</b>${this.d.notes.length>1?liveButton('pairViews',I('compare',16)+'Comparer les deux dernières','textlink'):''}</div>
-   <div class="stGalleryList">${this.d.notes.map(({side,what,zoom},i)=>`<div>${liveButton('recall','<span class="stTiny" aria-hidden="true"></span><span>'+side+' · '+what+' · '+zoom.toFixed(1).replace('.',',')+'×</span>','stMemory',i)}<button type="button" aria-label="Supprimer cette vue" data-live="remove" data-value="${i}">${I('close',16)}</button></div>`).join('')}</div>`
+   <div class="stGalleryList">${this.d.notes.map(({side,what,zoom,mode},i)=>`<div>${liveButton('recall','<span class="stTiny" aria-hidden="true"></span><span>'+side+' · '+(!mode||mode==='schema'?'Schéma':'Photo')+' · '+what+' · '+zoom.toFixed(1).replace('.',',')+'×</span>','stMemory',i)}<button type="button" aria-label="Supprimer cette vue" data-live="remove" data-value="${i}">${I('close',16)}</button></div>`).join('')}</div>`
   $$('.stTiny',wrap).forEach((el,i)=>this.still(el,this.d.notes[i]))
  }
  still(el,note){
-  const view=mountLens(el,{c:earCases[note.id],e:{side:note.side},baby:note.baby,initial:note},()=>{})
-  view.updateHandling({ready:true,snap:true})
+  const view=mountLens(el,{c:earCases[note.id],e:{side:note.side},baby:note.baby,child:note.child,initial:{...note,mode:note.mode||'schema'}},()=>{})
+  view.updateHandling({...note.handle,ready:true,snap:true})
   const image=el.firstElementChild.cloneNode(true)
   view.destroy()
   image.inert=true
@@ -644,8 +674,8 @@ class ClinicalStudio{
  pairViews(){
   this.intervene()
   const notes=this.d.notes.slice(0,2).reverse()
-  show(`<h2>Comparer deux vues</h2><p>Vues simulées mémorisées. Les écarts d’angle et de lumière peuvent modifier l’aspect.</p>
-    <div class="stPairs">${notes.map(n=>`<div><div class="stStill"></div><b>Oreille ${sideLabel(n.side)} · ${n.what}</b><p>Zoom ${n.zoom.toFixed(1).replace('.',',')}× · Éclairage ${n.light} %</p></div>`).join('')}</div>
+  show(`<h2>Comparer deux vues</h2><p>Les photos proviennent de patients de référence. L’angle et l’éclairage simulés peuvent modifier l’aspect.</p>
+    <div class="stPairs">${notes.map(n=>`<div><div class="stStill"></div><b>Oreille ${sideLabel(n.side)} · ${n.what}</b><p>Zoom ${n.zoom.toFixed(1).replace('.',',')}× · Éclairage ${n.light} %</p>${n.mode&&n.mode!=='schema'?clinicalCredit(clinicalPhoto(n.id,n.side,n.mode==='second').code):'<p>Schéma</p>'}</div>`).join('')}</div>
     <button class="primary" data-act="close">Retour au viseur</button>`,'wide')
   $$('.stStill',modal).forEach((el,i)=>this.still(el,notes[i]))
  }
@@ -657,10 +687,11 @@ class ClinicalStudio{
   if(!this.isCase&&p.id!==this.id)this.example(p.id)
   if(!this.isCase&&this.baby!==p.baby)this.switchTo('age',Number(p.baby))
   if(this.d.side!==p.side)this.switchTo('side',p.side)
-  if(!this.noTouch&&!this.ready){
+  if(!this.noTouch&&p.handle)this.rig.set(p.handle)
+  else if(!this.noTouch&&!this.ready){
    this.rig.set({pullX:1,pullY:this.baby?1:this.child?-.2:-1,brace:true,tipX:p.side==='D'?60:40,tipY:48})
   }
-  this.opt=this.lens.set(p);this.indicate()
+  this.opt=this.lens.set({...p,mode:p.mode||'schema'});this.indicate()
   this.scroll('#stLens')
  }
  labels(){
@@ -707,6 +738,18 @@ class ClinicalStudio{
    case 'precautions':this.intervene();safety();break
    case 'how':this.intervene();technique();break
    case 'motion':this.interrupt();break
+   case 'view':
+    if(!this.waiting&&this.opt.mode!==value){
+     this.intervene()
+     this.opt=this.lens.set({mode:value,snap:true});this.indicate();this.schedule()
+    }
+    break
+   case 'original':
+    if(this.ready&&this.opt.mode!=='schema'){this.intervene();inspectSource(this.lens,this.id)}
+    break
+   case 'outer':
+    if(!this.waiting&&extraExternal[this.id]){this.intervene();inspectSource(this.lens,this.id,true)}
+    break
    case 'target':if(this.ready){this.intervene();this.lens.focusDetail();this.explore()}break
    case 'center':this.exploreAt(0,0);break
    case 'rim':this.exploreAt(this.opt.x>.65?-.93:.93,.12);break

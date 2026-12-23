@@ -1,0 +1,66 @@
+# Contribuer à OtoPratique
+
+[Présentation](README.md) · [Atelier](docs/ATELIER.md) · [Sources](docs/REFERENCES.md) · [Crédits](docs/CREDITS.md)
+
+## Signaler une erreur
+
+Pour signaler un problème, indiquez le titre du cas, le côté sélectionné, la commande utilisée, le résultat observé et le résultat attendu. Précisez le navigateur et le type d’appareil pour un problème d’affichage. Pour une correction clinique, joignez le lien vers la recommandation, sa date et la population visée.
+
+**Le dépôt est public.** Utilisez les scénarios fictifs intégrés. N’ajoutez aucune donnée de patient, photo personnelle, capture de dossier médical ou information confidentielle dans une demande ou un fichier.
+
+## Exécuter le site
+
+Le dossier [dist](dist/) contient le site statique et les fichiers sources éditables. L’application utilise HTML, CSS et JavaScript sans étape de compilation. Un navigateur récent suffit pour [l’usage hors ligne](README.md#démarrer-hors-ligne).
+
+Pour travailler avec un serveur local facultatif, lancez ces commandes avec Git et Python 3 disponibles.
+
+```sh
+git clone https://github.com/NabDBZ/otoscopie.git
+cd otoscopie
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Ouvrez [le simulateur local](http://127.0.0.1:8080/#simulateur). Utilisez **Ctrl+C** dans le terminal pour arrêter le serveur. Pour un hébergement statique, utilisez `dist/` comme racine du site. Conservez les chemins relatifs et l’ordre des scripts de [dist/index.html](dist/index.html).
+
+## Où intervenir
+
+| Fonction | Fichiers sous `dist/` |
+| --- | --- |
+| Navigation, affichage et progression | [app.js](dist/app.js), [base.js](dist/base.js), [style.css](dist/style.css) |
+| Consultation et atelier en continu | [atelier.js](dist/atelier.js), [atelier.css](dist/atelier.css), [consultation.js](dist/consultation.js) |
+| Scénarios, questions et observations | [donnees.js](dist/donnees.js), [cas.js](dist/cas.js), [entretiens.js](dist/entretiens.js), [examens.js](dist/examens.js) |
+| Mouvement du pavillon et de l’instrument | [pavillon.js](dist/pavillon.js), [manipulation.js](dist/manipulation.js), [gestes.js](dist/gestes.js) |
+| Viseur, photos, schémas et comparaison | [viseur.js](dist/viseur.js), [photographie.js](dist/photographie.js), [optique.js](dist/optique.js), [otoscope.js](dist/otoscope.js) |
+| Plan de soins et suivi | [conduite.js](dist/conduite.js) |
+| Démonstration, quiz et repérage | [sim.js](dist/sim.js), [entrainement.js](dist/entrainement.js), [reperage.js](dist/reperage.js), [cliches.js](dist/cliches.js) |
+| Médias | [photos/](dist/photos/), [references/](dist/references/), [guide.pdf](dist/guide.pdf), [fiche.pdf](dist/fiche.pdf) |
+
+### Modifier un cas
+
+Les identifiants des consultations vont de `0` à `49`. Plusieurs listes utilisent le même ordre. La position d’un cas détermine aussi sa famille par groupe de dix. La progression locale est liée à ces identifiants.
+
+1. Repérez le même indice dans `scenarios`, `exercises`, `entretiens`, `earCases`, `lensCases` et `careScripts`. Vérifiez le motif, l’âge, le côté, les réponses et le plan de soins ensemble.
+2. Vérifiez les règles d’urgence et de manipulation dans `entrainement.js` et `examens.js`. Distinguez l’inspection externe, la vue limitée et l’examen différé.
+3. Reliez la correction clinique à la référence pertinente dans `sources` et vérifiez les renvois de `caseRefs`. Précisez ce qui vient de l’entretien, de la photographie ou d’un test rapporté.
+4. Pour une nouvelle vignette, vérifiez aussi les regroupements, les compteurs, les filtres et la compatibilité avec les résultats déjà enregistrés.
+
+### Modifier une image
+
+Vérifiez d’abord les [conditions propres au fichier](docs/CREDITS.md). Ajoutez la source, l’auteur, la licence et une légende descriptive. Réservez le viseur aux images dont les droits permettent cette utilisation. Les images assorties de la clause ND restent présentées intégralement.
+
+Dans `photographie.js`, `lensSizes` indique les dimensions d’origine. Les coordonnées de `lensLandmarks` sont en pourcentage de la vue sélectionnée. Un rectangle facultatif exprimé en pixels isole un panneau d’une figure. Contrôlez la cible au zoom minimal et maximal ainsi que les limites du champ. Précisez dans `lensCases` toute différence pertinente entre le cliché et le dossier.
+
+## Vérifier une modification
+
+Depuis la racine du dépôt, démarrez le serveur ci-dessus, puis testez les parcours concernés. Les liens ci-dessous supposent le port 8080.
+
+| Parcours | Résultat à vérifier |
+| --- | --- |
+| [Pratique libre](http://127.0.0.1:8080/#simulateur) | La démo peut être interrompue. La traction, l’appui et la visée ouvrent le champ. Le retrait le referme. |
+| [Examen bilatéral](http://127.0.0.1:8080/#cas/2) | L’exploration du centre et du bord est enregistrée séparément pour chaque oreille. |
+| [Champ masqué](http://127.0.0.1:8080/#cas/7) | Le zoom ne fait pas apparaître de tympan derrière le bouchon. |
+| [Priorité à l’orientation](http://127.0.0.1:8080/#cas/8) | La manipulation reste bloquée. L’inspection externe devient disponible après l’action de sécurité simulée. |
+| [Photographie et repères](http://127.0.0.1:8080/#cas/11) | La mire rejoint la cible. Le cliché entier, le schéma, les crédits et la comparaison des vues restent accessibles. |
+| [Progression](http://127.0.0.1:8080/#progres) | Une consultation terminée apparaît dans le bilan. Un nouvel essai met le résultat à jour. |
+
+Vérifiez aussi le clavier, le tactile, un écran étroit et la réduction des animations. Décrivez dans la demande de fusion les cas testés et les limites encore présentes. Une vérification fonctionnelle ne tient pas lieu de validation clinique.

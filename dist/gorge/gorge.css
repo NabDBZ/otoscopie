@@ -139,3 +139,45 @@
 .gLocate #gFindTip{min-height:3em}
 .gImage:focus-visible{outline:3px solid #1683ca;outline-offset:2px}
 @media(max-width:600px){.gImage img{max-height:44dvh}.gLocate h2{font-size:1.12rem}.gLocate #gFindTip{font-size:.92rem}}
+
+/* The plane follows the image aspect ratio. Its hit regions and reticle
+   share the same transform, including on a small screen. */
+#gScene.gPhotograph{display:grid;place-items:center;min-height:290px;padding:12px 0;background:#0f2234;margin:10px 0 4px}
+#gRealMat{width:min(100%,calc(var(--ratio) * clamp(350px,54vh,546px)));aspect-ratio:var(--ratio);overflow:hidden;position:relative;box-shadow:0 2px 22px #05152155}
+#gRealPlane{width:100%;height:100%;transform-origin:0 0;position:relative;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+#gRealPlane:focus-visible{outline:3px solid #95ffe7;outline-offset:-4px}
+#gRealPlane>*{pointer-events:none}
+#gRealPhoto{width:100%;height:100%;object-fit:contain}
+#gRealLight,#gSpots{position:absolute;inset:0}
+#gRealLight{background:radial-gradient(ellipse at var(--xx) var(--yy),transparent 18%,#14031612 54%,#08081665 105%);transition:opacity .4s}
+.gPhotograph:not(.gOpen) #gRealLight{opacity:1;background:#06182e60}
+#gSpots i{position:absolute;border:1.7px dashed #fff;border-radius:50%;box-shadow:0 0 0 1px #08172277;display:flex;align-items:center;justify-content:center}
+#gSpots b{border-radius:100%;min-width:24px;height:24px;font-size:13px;display:grid;place-items:center;color:#fff;border:1px solid #fff;background:#142c42e8;font-style:normal;transform:scale(var(--inverse))}
+#gSpots .gVisited{border:2px solid #98ffcb;background:#08aa6244}
+#gSpots .gVisited b{background:#096455}
+.gSight,#gProbe{position:absolute;left:var(--xx);top:var(--yy);transform:translate(-50%,-50%) scale(var(--inverse))}
+.gSight{width:27px;height:27px;border-radius:100%;border:2px solid #fff;box-shadow:0 0 0 1px #00243ca1,inset 0 0 0 1px #00243ca1;display:grid;place-items:center}
+.gSight:before{content:'';width:4px;height:4px;border:1px solid #142b40;border-radius:50%;background:white}
+.gPhotograph:not(.gOpen) .gSight,.gSwabbing .gSight,#gProbe{display:none}
+.gSwabbing #gProbe{display:block;transform:rotate(var(--ang)) scale(var(--inverse));transform-origin:0 0;filter:drop-shadow(3px 6px 3px #330a1475)}
+.gSwabbing #gRealPlane{cursor:none}
+#gCottonTip{position:absolute;left:-6px;top:-9px;height:18px;width:39px;background:linear-gradient(#fff,#fffef7 32%,#dadacc 83%,#aba89d);border-radius:45% 55% 55% 45%;border:1px solid #fff8;box-shadow:inset 3px 2px 4px #e1dacc}
+#gCottonTip:before{content:'';position:absolute;top:3px;left:31px;height:10px;width:860px;background:linear-gradient(#b5c7d6,#fff 30%,#b1bfcc 67%,#718193);z-index:-1}
+.gPressed #gCottonTip{transform:scaleY(.82)}
+.gZoomCtl{display:flex;align-items:center;border-radius:8px;background:#ffffff12}
+.gZoomCtl button{padding:7px 12px;min-height:40px}
+.gZoomCtl button:nth-child(2){font-size:.82rem}
+.gFilm{display:flex;gap:9px;margin:15px 0;flex-wrap:wrap}
+.gFilm button{position:relative;border:2px solid transparent;border-radius:11px;overflow:hidden;padding:2px}
+.gFilm button[aria-pressed=true]{border-color:var(--deep)}
+.gFilm img{width:72px;height:53px;object-fit:cover;border-radius:7px}
+.gFilm span{position:absolute;bottom:2px;left:2px;padding:1px 7px;font-size:.75rem;color:white;background:#0e223ce0;border-radius:3px 8px}
+.gCredit{font-size:.77rem;line-height:1.44;color:#54697a;margin-top:12px;overflow-wrap:anywhere}
+.gAfter{width:100%;margin:10px 0;background:#061423}
+.gAfter img{max-height:48vh;object-fit:contain}
+@media(max-width:600px){.gFilm img{width:55px;height:42px}#gScene.gPhotograph{min-height:170px}#gSpots b{min-width:18px;height:18px;font-size:11px}.gTools .gRow{gap:4px}.gTools .gRow svg{display:none}}
+#gMagnifier{display:none;position:absolute;top:10px;left:10px;width:clamp(78px,10vw,125px);aspect-ratio:1;pointer-events:none;border:3px solid #fff;box-shadow:0 3px 14px #06182ea6;background:#112a42;border-radius:50%;overflow:hidden}
+#gMagnifier.gFar{left:auto;right:10px}
+#gMagnifier img{position:absolute;top:50%;left:50%;max-width:none;width:1000%;height:auto;transform:translate(var(--mx),var(--my))}
+#gMagnifier:after{content:'';position:absolute;top:50%;left:50%;width:12px;height:12px;transform:translate(-50%,-50%);border:2px solid white;border-radius:100%;box-shadow:0 0 0 1px #112a42}
+.gOpen #gRealPlane.gPressed+#gMagnifier{display:block}

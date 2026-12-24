@@ -7,7 +7,9 @@ const gPhotos=[
   "credit": "Lusb · Wikimedia Commons",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-  "group": "normal"
+  "group": "normal",
+  "w": 701,
+  "h": 732
  },
  {
   "file": "G02.jpg",
@@ -17,7 +19,9 @@ const gPhotos=[
   "credit": "Klem · Wikimedia Commons",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-  "group": "normal"
+  "group": "normal",
+  "w": 802,
+  "h": 802
  },
  {
   "file": "G03.jpg",
@@ -27,7 +31,9 @@ const gPhotos=[
   "credit": "Physicistjedi at English Wikipedia · Wikimedia Commons",
   "license": "Domaine public",
   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Uvula_without_tonsils.jpg#Licensing",
-  "group": "normal"
+  "group": "normal",
+  "w": 240,
+  "h": 200
  },
  {
   "file": "G04.jpg",
@@ -37,7 +43,9 @@ const gPhotos=[
   "credit": "CDC / Dr Heinz F. Eichenwald, PHIL 3183 · source gratuite sur phil.cdc.gov via Wikimedia Commons",
   "license": "Domaine public",
   "licenseUrl": "https://phil.cdc.gov/Details.aspx?pid=3183",
-  "group": "strep"
+  "group": "strep",
+  "w": 531,
+  "h": 459
  },
  {
   "file": "G05.jpg",
@@ -47,7 +55,9 @@ const gPhotos=[
   "credit": "James Heilman, MD · Wikimedia Commons",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "group": "strep"
+  "group": "strep",
+  "w": 1634,
+  "h": 1929
  },
  {
   "file": "G06.jpg",
@@ -57,7 +67,9 @@ const gPhotos=[
   "credit": "James Heilman, MD · Wikimedia Commons",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "group": "strep"
+  "group": "strep",
+  "w": 1763,
+  "h": 1650
  },
  {
   "file": "G07.jpg",
@@ -67,7 +79,9 @@ const gPhotos=[
   "credit": "James Heilman, MD · Wikimedia Commons",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "group": "strep"
+  "group": "strep",
+  "w": 1239,
+  "h": 1743
  },
  {
   "file": "G08.jpg",
@@ -77,7 +91,9 @@ const gPhotos=[
   "credit": "Martin Kronawitter · Wikimedia Commons",
   "license": "CC BY-SA 2.5",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
-  "group": "strep"
+  "group": "strep",
+  "w": 400,
+  "h": 490
  },
  {
   "file": "G09.jpg",
@@ -87,7 +103,9 @@ const gPhotos=[
   "credit": "James Heilman, MD · Wikimedia Commons",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "group": "mono"
+  "group": "mono",
+  "w": 799,
+  "h": 770
  },
  {
   "file": "G10.jpg",
@@ -97,7 +115,9 @@ const gPhotos=[
   "credit": "Dake · Wikimedia Commons",
   "license": "CC BY-SA 2.5",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
-  "group": "viral"
+  "group": "viral",
+  "w": 1219,
+  "h": 913
  },
  {
   "file": "G11.jpg",
@@ -107,7 +127,9 @@ const gPhotos=[
   "credit": "James Heilman, MD · version de 960 px de Wikimedia Commons",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "group": "viral"
+  "group": "viral",
+  "w": 960,
+  "h": 838
  },
  {
   "file": "G12.jpg",
@@ -117,7 +139,9 @@ const gPhotos=[
   "credit": "Sterenau · version de 960 px de Wikimedia Commons",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "group": "viral"
+  "group": "viral",
+  "w": 960,
+  "h": 1280
  },
  {
   "file": "G13.jpg",
@@ -127,7 +151,9 @@ const gPhotos=[
   "credit": "James Heilman, MD · Wikimedia Commons",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "group": "absces"
+  "group": "absces",
+  "w": 1786,
+  "h": 2090
  },
  {
   "file": "G14.jpg",
@@ -137,7 +163,9 @@ const gPhotos=[
   "credit": "Glacko2021 at the English Wikipedia · Wikimedia Commons",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "group": "autre"
+  "group": "autre",
+  "w": 731,
+  "h": 813
  },
  {
   "file": "G15.jpg",
@@ -147,7 +175,9 @@ const gPhotos=[
   "credit": "CDC / Sol Silverman, Jr., DDS, PHIL 6053 · source gratuite sur phil.cdc.gov via Wikimedia Commons",
   "license": "Domaine public",
   "licenseUrl": "https://phil.cdc.gov/Details.aspx?pid=6053",
-  "group": "autre"
+  "group": "autre",
+  "w": 1763,
+  "h": 1180
  },
  {
   "file": "G16.jpg",
@@ -157,6 +187,440 @@ const gPhotos=[
   "credit": "CDC, PHIL 1217 · source gratuite sur phil.cdc.gov via Wikimedia Commons",
   "license": "Domaine public",
   "licenseUrl": "https://phil.cdc.gov/Details.aspx?pid=1217",
-  "group": "autre"
+  "group": "autre",
+  "w": 2961,
+  "h": 1998
+ },
+ {
+  "file": "G17.jpg",
+  "title": "Amygdalite rouge chez l’adulte",
+  "caption": "Les deux amygdales et la luette sont rouges. On voit la paroi postérieure entre les amygdales, sans plaque blanche évidente. L’absence d’exsudat n’exclut pas le streptocoque.",
+  "url": "https://commons.wikimedia.org/wiki/File:Tonsillite.jpg",
+  "credit": "Assianir · Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "group": "autre",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "file": "G18.jpg",
+  "title": "Amygdalite avec plaques étendues",
+  "caption": "Chez cet adulte, de larges dépôts blanchâtres recouvrent les deux amygdales. La paroi postérieure reste visible au centre. L’agent infectieux n’est pas précisé.",
+  "url": "https://commons.wikimedia.org/wiki/File:Tonsillite_adulto.jpg",
+  "credit": "Salvanel · Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "group": "autre",
+  "w": 960,
+  "h": 683
+ },
+ {
+  "file": "G19.jpg",
+  "title": "Exsudat en foyers multiples",
+  "caption": "Des îlots de dépôt clair se détachent sur les deux amygdales. Le fond de la gorge présente un relief irrégulier. Ces signes ne permettent pas de déterminer la cause.",
+  "url": "https://commons.wikimedia.org/wiki/File:Tonsillitis_Img.jpeg",
+  "credit": "Nick Berman · Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "group": "autre",
+  "w": 960,
+  "h": 603
+ },
+ {
+  "file": "G20.jpg",
+  "title": "Amygdales à cryptes profondes",
+  "caption": "Les petites dépressions à la surface des amygdales sont des cryptes. Le volume diffère légèrement d’un côté à l’autre. La photographie a été prise avant une amygdalectomie.",
+  "url": "https://commons.wikimedia.org/wiki/File:Cavernous_tonsils.jpg",
+  "credit": "The quick brown fox jumps over the laxy dog. asd · Wikimedia Commons",
+  "license": "Domaine public",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Cavernous_tonsils.jpg#Licensing",
+  "group": "autre",
+  "w": 960,
+  "h": 772
+ },
+ {
+  "file": "G21.jpg",
+  "title": "Les amygdales entre les piliers",
+  "caption": "De chaque côté de la luette, les amygdales occupent l’espace entre deux replis du voile du palais. La paroi du pharynx est visible plus loin, au centre. Aucun diagnostic n’accompagne ce cliché.",
+  "url": "https://commons.wikimedia.org/wiki/File:Tonsils_0686_2.JPG",
+  "credit": "Scurik 19 · Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "group": "normal",
+  "w": 960,
+  "h": 680
+ },
+ {
+  "file": "G22.jpg",
+  "title": "Amygdalite aiguë bilatérale",
+  "caption": "Les deux amygdales sont saillantes et leur surface est irrégulière. La luette se détache devant la paroi postérieure. La cause de l’amygdalite n’est pas précisée.",
+  "url": "https://commons.wikimedia.org/wiki/File:Akute_Tonsillitis.jpg",
+  "credit": "Madonnella · Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "group": "autre",
+  "w": 658,
+  "h": 489
+ },
+ {
+  "file": "G23.jpg",
+  "title": "Petits points blancs chez un jeune adulte",
+  "caption": "Chez ce patient de 19 ans, on distingue de petits points blancs, surtout à gauche de l’image. La paroi postérieure occupe le centre du champ. La cause de l’amygdalite n’est pas précisée.",
+  "url": "https://commons.wikimedia.org/wiki/File:Amigdalitis_(_Tonsillitis_in_English_)_with_white_spots_2.JPG",
+  "credit": "Clara Polo Sabat · Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "group": "autre",
+  "w": 960,
+  "h": 613
+ },
+ {
+  "file": "G24.jpg",
+  "title": "Pharyngite avec rougeur du fond de la gorge",
+  "caption": "De petits reliefs rouges apparaissent sous la luette. La langue masque la partie inférieure du pharynx. La source décrit une pharyngite sans préciser son origine.",
+  "url": "https://commons.wikimedia.org/wiki/File:Faringo_amigdalitis.jpg",
+  "credit": "Esceptic0 · Wikimedia Commons",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "group": "autre",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "file": "G25.jpg",
+  "title": "Pharyngite avec amygdales volumineuses",
+  "caption": "Les deux amygdales bombent vers le centre sans se toucher. Le volume seul ne permet ni d’identifier le germe ni d’évaluer la gravité.",
+  "url": "https://commons.wikimedia.org/wiki/File:Nielutulehdus.jpg",
+  "credit": "Naz gul · Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "group": "autre",
+  "w": 960,
+  "h": 1279
+ },
+ {
+  "file": "G26.jpg",
+  "title": "Pharyngite avec test streptococcique négatif",
+  "caption": "Un dépôt clair est visible à droite de l’image. L’auteur rapporte un test négatif pour le streptocoque et évoque une origine virale, sans confirmation virologique.",
+  "url": "https://commons.wikimedia.org/wiki/File:Viral_pharyngitis2010.JPG",
+  "credit": "James Heilman, MD · Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "group": "viral",
+  "w": 960,
+  "h": 1130
+ },
+ {
+  "file": "G27.jpg",
+  "title": "Pétéchies sur le voile du palais",
+  "caption": "Le CDC attribue ce cas au streptocoque. Les petits points rouges et le gonflement du voile du palais sont bien visibles. La langue cache le fond de la gorge.",
+  "url": "https://commons.wikimedia.org/wiki/File:Petechiae_strep_throat.jpg",
+  "credit": "CDC / Dr Heinz F. Eichenwald, PHIL 3185 · source gratuite sur phil.cdc.gov via Wikimedia Commons",
+  "license": "Domaine public",
+  "licenseUrl": "https://phil.cdc.gov/Details.aspx?pid=3185",
+  "group": "strep",
+  "w": 960,
+  "h": 649
+ },
+ {
+  "file": "G28.jpg",
+  "title": "Pharynx granuleux et petites taches blanches",
+  "caption": "Des taches claires apparaissent sur les côtés du pharynx, surtout à droite de l’image. L’auteur évoque le streptocoque sans documenter de test. La photo seule ne confirme pas la cause.",
+  "url": "https://commons.wikimedia.org/wiki/File:Strep_Throat.JPG",
+  "credit": "Mp3car · Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "group": "autre",
+  "w": 960,
+  "h": 565
+ },
+ {
+  "file": "G29.jpg",
+  "title": "Mononucléose avec larges dépôts bilatéraux",
+  "caption": "Dans ce cas décrit comme une mononucléose, les dépôts pâles recouvrent les deux amygdales. La paroi postérieure reste bien visible entre elles. L’exsudat peut ressembler à celui d’une infection streptococcique.",
+  "url": "https://commons.wikimedia.org/wiki/File:Mononucleosis1.jpg",
+  "credit": "Welleschik · Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "group": "mono",
+  "w": 360,
+  "h": 288
+ },
+ {
+  "file": "G30.jpg",
+  "title": "Amygdalite à dépôts asymétriques",
+  "caption": "Les dépôts pâles sont plus nombreux à gauche de l’image. La luette reste bien visible. Une répartition inégale des dépôts ne suffit pas à conclure à un abcès.",
+  "url": "https://commons.wikimedia.org/wiki/File:Tonsillitis.jpg",
+  "credit": "Michaelbladon at English Wikipedia · Wikimedia Commons",
+  "license": "Domaine public",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tonsillitis.jpg#Licensing",
+  "group": "autre",
+  "w": 960,
+  "h": 732
+ },
+ {
+  "file": "G31.jpg",
+  "title": "Scarlatine au deuxième jour",
+  "caption": "Les papilles rouges percent un enduit blanc sur la langue. Repérez les petits points rouges du voile du palais, à gauche de la luette sur la photo. Une pharyngite à streptocoque du groupe A a été confirmée chez cet enfant.",
+  "url": "https://commons.wikimedia.org/wiki/File:Strep_throat_with_white_strawberry_tongue.jpg",
+  "credit": "Whispyhistory · Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "group": "strep",
+  "w": 2594,
+  "h": 2166
+ },
+ {
+  "file": "G32.jpg",
+  "title": "Scarlatine avec langue rouge",
+  "caption": "Observez la langue rouge et les papilles saillantes sur les bords et à la pointe. Cet aspect peut aussi survenir dans d’autres maladies. Recherchez la fièvre, le mal de gorge et une éruption rugueuse.",
+  "url": "https://commons.wikimedia.org/wiki/File:Scarlatina_tongue.JPG",
+  "credit": "SyntGrisha · Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "group": "strep",
+  "w": 1393,
+  "h": 1264
+ },
+ {
+  "file": "G33.jpg",
+  "title": "Scarlatine sur peau foncée",
+  "caption": "La rougeur est discrète. Repérez les minuscules reliefs au cou et sur le haut du thorax. Demandez si la peau est rugueuse au toucher.",
+  "url": "https://commons.wikimedia.org/wiki/File:Scarlet_fever_rash.jpg",
+  "credit": "Whispyhistory · version de 960 px de Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "group": "strep",
+  "w": 960,
+  "h": 1223
+ },
+ {
+  "file": "G34.jpg",
+  "title": "Scarlatine sur le dos",
+  "caption": "De petits points rouges parsèment le dos. La répartition et la texture de l’éruption complètent l’examen de la gorge.",
+  "url": "https://commons.wikimedia.org/wiki/File:Scarlet_fever_2.jpg",
+  "credit": "Alicia Williams (Estreya) · Wikimedia Commons",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+  "group": "strep",
+  "w": 480,
+  "h": 640
+ },
+ {
+  "file": "G35.jpg",
+  "title": "Pieds-mains-bouche au palais",
+  "caption": "De petites ulcérations pâles entourées de rouge bordent les deux côtés de la luette. Recherchez aussi des lésions aux paumes et à la plante des pieds.",
+  "url": "https://commons.wikimedia.org/wiki/File:HFMD_soft_palete_oropharynx.jpg",
+  "credit": "shawn c · version de 500 px de Wikimedia Commons",
+  "license": "Domaine public",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:HFMD_soft_palete_oropharynx.jpg#Licensing",
+  "group": "viral",
+  "w": 500,
+  "h": 500
+ },
+ {
+  "file": "G36.jpg",
+  "title": "Pieds-mains-bouche à la paume",
+  "caption": "Repérez les quelques lésions arrondies à centre clair et bord rouge sur la paume. Interrogez le parent sur la douleur buccale et les liquides que l’enfant arrive à boire.",
+  "url": "https://commons.wikimedia.org/wiki/File:PMB_l%C3%A9sion_palmaire.jpg",
+  "credit": "Grook Da Oger · version de 330 px de Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "group": "viral",
+  "w": 330,
+  "h": 247
+ },
+ {
+  "file": "G37.jpg",
+  "title": "Pieds-mains-bouche aux plantes des pieds",
+  "caption": "Les taches rouges se concentrent à la base des orteils et sur l’avant des deux pieds. Recherchez aussi des lésions dans la bouche et sur les mains.",
+  "url": "https://commons.wikimedia.org/wiki/File:Hand_foot_and_mouth_disease_on_child_feet.jpg",
+  "credit": "Ngufra at English Wikipedia · version de 960 px de Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "group": "viral",
+  "w": 960,
+  "h": 919
+ },
+ {
+  "file": "G38.jpg",
+  "title": "Aphte en arrière de la bouche",
+  "caption": "À droite sur la photo, une ulcération isolée présente un fond pâle et un halo rouge. Comparez sa forme aux multiples petites lésions de l’herpangine.",
+  "url": "https://commons.wikimedia.org/wiki/File:Aphthous_ulcer_in_the_back_of_the_mouth.jpg",
+  "credit": "Ryanfransen at English Wikipedia · Wikimedia Commons",
+  "license": "Domaine public",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Aphthous_ulcer_in_the_back_of_the_mouth.jpg#Licensing",
+  "group": "autre",
+  "w": 640,
+  "h": 606
+ },
+ {
+  "file": "G39.jpg",
+  "title": "Aphte à la pointe de la langue",
+  "caption": "Repérez la petite zone blanchâtre bordée de rouge sous la pointe de la langue. Observez aussi les papilles qui donnent à la surface de la langue son aspect granuleux habituel.",
+  "url": "https://commons.wikimedia.org/wiki/File:Aphte_langue_-_Aphthous_ulcer.jpg",
+  "credit": "Grook Da Oger · version de 960 px de Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "group": "autre",
+  "w": 960,
+  "h": 826
+ },
+ {
+  "file": "G40.jpg",
+  "title": "Épiglottite · signe du pouce",
+  "caption": "La flèche rouge indique l’épiglotte épaissie sur cette radiographie de profil.",
+  "url": "https://commons.wikimedia.org/wiki/File:Epiglottitis.jpg",
+  "credit": "Med Chaos, Wikimedia Commons",
+  "group": "urgences",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "w": 400,
+  "h": 628
+ },
+ {
+  "file": "G41.jpg",
+  "title": "Abcès rétropharyngé · profil cervical",
+  "caption": "La flèche montre un élargissement des tissus mous devant les vertèbres cervicales.",
+  "url": "https://commons.wikimedia.org/wiki/File:Retroabscess10.JPG",
+  "credit": "James Heilman, MD, Wikimedia Commons, version 960 px",
+  "group": "urgences",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "w": 960,
+  "h": 1165
+ },
+ {
+  "file": "G42.jpg",
+  "title": "Abcès rétropharyngé · compression du pharynx",
+  "caption": "Sur la tomodensitométrie cervicale, l’astérisque indique un abcès droit qui comprime le rhinopharynx.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8849527/figure/FIG2/",
+  "credit": "Michelle Hernandez et coll., Cureus (2022), fig. 2, doi 10.7759/cureus.21336",
+  "group": "urgences",
+  "license": "CC BY (version non précisée)",
+  "licenseUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8849527/#copyright",
+  "w": 750,
+  "h": 920
+ },
+ {
+  "file": "G43.jpg",
+  "title": "Abcès périamygdalien gauche",
+  "caption": "Les deux coupes montrent une collection à bordure épaisse à côté de l’amygdale gauche, à droite de l’image.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11765337/figure/diagnostics-15-00228-f002/",
+  "credit": "François Voruz et coll., Diagnostics (2025), fig. 2, doi 10.3390/diagnostics15020228",
+  "group": "urgences",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "w": 766,
+  "h": 374
+ },
+ {
+  "file": "G44.jpg",
+  "title": "Syndrome de Lemierre · atteinte veineuse",
+  "caption": "La flèche indique la veine jugulaire interne droite.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824546/figure/FIG5/",
+  "credit": "Ashwin Subramonian et coll., Cureus (2025), fig. 5, doi 10.7759/cureus.99895",
+  "group": "urgences",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "w": 750,
+  "h": 460
+ },
+ {
+  "file": "G45.jpg",
+  "title": "Mononucléose · hématome de la rate",
+  "caption": "Cette tomodensitométrie montre une rate augmentée de volume et un volumineux hématome sous sa capsule.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11275484/figure/diagnostics-14-01536-f001/",
+  "credit": "Ismini Kountouri et coll., Diagnostics (2024), fig. 1, doi 10.3390/diagnostics14141536",
+  "group": "urgences",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "w": 758,
+  "h": 682
+ },
+ {
+  "file": "G46.jpg",
+  "title": "Mononucléose · rupture splénique",
+  "caption": "Les flèches bleues indiquent une accumulation de liquide autour de la rate dans un cas de rupture splénique.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12049665/figure/FIG3/",
+  "credit": "Ahmer A. Longi et coll., Cureus (2025), fig. 3, doi 10.7759/cureus.83438",
+  "group": "urgences",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "w": 750,
+  "h": 750
+ },
+ {
+  "title": "Relief amygdalien inégal",
+  "caption": "Comparez le volume des deux côtés. Une partie du fond du pharynx reste dans l’ombre. Cliché anatomique sans attribution de germe.",
+  "url": "https://doi.org/10.6084/m9.figshare.28163513.v1",
+  "credit": "N. Shojaei, H. Rostami, M. Barzegar, S. Saadat Farzaneh, Z. Farrar, M. Alimohammadi, J. Keyvani, M. Mirzad et L. Gonbadi · PGUPharyngitis, figshare, 2025 · 143.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "group": "variations",
+  "file": "G47.jpg",
+  "w": 1622,
+  "h": 961
+ },
+ {
+  "title": "Paroi rouge et relief irrégulier",
+  "caption": "La luette masque une partie du champ. On distingue des reflets et des reliefs pâles sur les côtés. Cliché anatomique sans attribution de germe.",
+  "url": "https://doi.org/10.6084/m9.figshare.28163513.v1",
+  "credit": "N. Shojaei, H. Rostami, M. Barzegar, S. Saadat Farzaneh, Z. Farrar, M. Alimohammadi, J. Keyvani, M. Mirzad et L. Gonbadi · PGUPharyngitis, figshare, 2025 · 615.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "group": "variations",
+  "file": "G48.jpg",
+  "w": 1992,
+  "h": 913
+ },
+ {
+  "title": "Rougeur postérieure",
+  "caption": "La paroi centrale rouge est visible au-dessus de la langue. On distingue les piliers de part et d’autre. Cliché anatomique sans attribution de germe.",
+  "url": "https://doi.org/10.6084/m9.figshare.28163513.v1",
+  "credit": "N. Shojaei, H. Rostami, M. Barzegar, S. Saadat Farzaneh, Z. Farrar, M. Alimohammadi, J. Keyvani, M. Mirzad et L. Gonbadi · PGUPharyngitis, figshare, 2025 · 452.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "group": "variations",
+  "file": "G49.jpg",
+  "w": 1652,
+  "h": 1046
+ },
+ {
+  "title": "Voile et piliers",
+  "caption": "La langue haute masque une partie des loges amygdaliennes. La paroi est visible sous la luette. Cliché anatomique sans attribution de germe.",
+  "url": "https://doi.org/10.6084/m9.figshare.28163513.v1",
+  "credit": "N. Shojaei, H. Rostami, M. Barzegar, S. Saadat Farzaneh, Z. Farrar, M. Alimohammadi, J. Keyvani, M. Mirzad et L. Gonbadi · PGUPharyngitis, figshare, 2025 · 679.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "group": "variations",
+  "file": "G50.jpg",
+  "w": 2745,
+  "h": 1350
+ },
+ {
+  "title": "Amygdales arrondies",
+  "caption": "Observez les reliefs rosés de part et d’autre de la luette et le petit espace laissé au centre. Cliché anatomique sans attribution de germe.",
+  "url": "https://doi.org/10.6084/m9.figshare.28163513.v1",
+  "credit": "N. Shojaei, H. Rostami, M. Barzegar, S. Saadat Farzaneh, Z. Farrar, M. Alimohammadi, J. Keyvani, M. Mirzad et L. Gonbadi · PGUPharyngitis, figshare, 2025 · 721.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "group": "variations",
+  "file": "G51.jpg",
+  "w": 3056,
+  "h": 1571
+ },
+ {
+  "title": "Paroi et vaisseaux",
+  "caption": "Les vaisseaux se dessinent sur une paroi rouge. Le cadrage ne montre pas toute la bouche. Cliché anatomique sans attribution de germe.",
+  "url": "https://doi.org/10.6084/m9.figshare.28163513.v1",
+  "credit": "N. Shojaei, H. Rostami, M. Barzegar, S. Saadat Farzaneh, Z. Farrar, M. Alimohammadi, J. Keyvani, M. Mirzad et L. Gonbadi · PGUPharyngitis, figshare, 2025 · 414.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "group": "variations",
+  "file": "G52.jpg",
+  "w": 1816,
+  "h": 919
  }
 ]

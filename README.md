@@ -1,8 +1,8 @@
 # OtoPratique
 
-**Examen de l’oreille et de la gorge pour les pharmaciens du Québec**
+**Simulations cliniques pour les pharmaciens du Québec**
 
-80 consultations fictives · 2 simulateurs · 2 atlas cliniques · Utilisable hors ligne
+108 consultations fictives · 5 modules · 5 atlas · Utilisable hors ligne
 
 Un enfant pleure pendant l’examen et son tympan paraît rouge. Quels autres signes faut-il chercher avant de retenir une otite moyenne aiguë ? Et si un bouchon empêche de voir le tympan, que peut-on encore conclure ?
 
@@ -25,16 +25,32 @@ Aucun compte ni logiciel de développement n’est nécessaire. Sur GitHub, cliq
 
 ## Choisir un module
 
-Utilisez le sélecteur **Oreille / Gorge** dans l’en-tête. Les onglets, les sources, les cas et la progression suivent le module choisi. La progression reste sur l’appareil. Les dossiers sont fictifs et aucune alerte ne contacte un service réel.
+Utilisez le sélecteur **Oreille / Gorge / Sinus / Poumons / Urines** dans l’en-tête. Les onglets, les sources, les cas et la progression suivent le module choisi. La progression reste sur l’appareil. Les dossiers sont fictifs et aucune alerte ne contacte un service réel.
+
+| Module | Cas | Exercice proposé |
+| --- | ---: | --- |
+| Oreille | 50 | Stabiliser l’otoscope et examiner les repères du tympan. |
+| Gorge | 30 | Examiner et prélever sur les clichés compatibles avec le geste. |
+| Sinus | 9 | Faire varier la chronologie et repérer une complication orbitaire. |
+| Poumons | 9 | Comparer les rythmes respiratoires et distinguer une toux simple d’une situation urgente. |
+| Urines | 10 | Lire quatre plages d’une bandelette simulée et exploiter un rapport de culture avec antibiogramme. |
+
+[Guide des nouveaux ateliers](docs/CLINIQUE.md) · [Grille des corrections et des sources pour 58 cas](dist/clinique/renvois.csv)
 
 ### Gorge · 30 cas pédiatriques et adultes
 
-- **Simulateur** propose 11 aspects de la gorge. Faites dire « aaa », déplacez la lumière et identifiez les structures. En mode de prélèvement, relâchez la pointe sur les deux amygdales et la paroi pharyngée postérieure. Les boutons de zone permettent aussi de participer au clavier.
+- **Simulateur** propose 11 aspects de la gorge. Faites dire « aaa », déplacez la lumière et identifiez les structures. En mode de prélèvement, déplacez directement l’écouvillon sur la photo et relâchez sur chaque cible. La loupe accompagne le déplacement. Il faut couvrir les deux amygdales et la paroi pharyngée postérieure. Les boutons de zone permettent aussi de participer au clavier.
 - **Cas cliniques** commence par le triage. Demandez les symptômes et les antécédents, décidez si le test est indiqué et organisez le suivi. Dans les cas urgents, les instruments sont bloqués.
-- **Atlas photo** rassemble 16 photographies indépendantes des scénarios. Comparez les clichés, masquez les légendes ou entraînez-vous sur 10 repères cliquables.
-- **Ressources** présente un guide imprimable et 37 références commentées. Les cas utilisent le PMN de l’INESSS de juin 2025 comme référence pédagogique. Les conditions d’exercice du pharmacien sont traitées séparément.
+- **Atlas photo** rassemble 52 photographies et documents d’imagerie indépendants des scénarios. Comparez les clichés, masquez les légendes ou entraînez-vous sur 10 repères cliquables.
+- **Ressources** présente un guide imprimable et 40 fiches de référence commentées. Les cas utilisent le PMN de l’INESSS de juin 2025 comme référence pédagogique. Les conditions d’exercice du pharmacien sont traitées séparément.
 
 [Atelier Gorge, cas suggérés et bibliographie](docs/GORGE.md) · [Crédits des photos](docs/CREDITS.md#gorge)
+
+### Sinus, Poumons et Urines · 28 cas
+
+Commencez par **Atelier** ou **Labo**, puis ouvrez **Cas cliniques**. Les gestes de simulation et les choix de triage ne constituent pas des mesures médicales. Le laboratoire propose une reconstitution qualitative de quatre résultats d’intérêt, sans reproduire le nuancier original. La notice de la trousse exacte et les procédures locales priment.
+
+La rubrique **Sources** présente les repères et la correction de chaque cas, avec les liens vers les documents officiels. Les crédits des photos et les sources cliniques sont séparés. Les photographies et les examens spécialisés sont indépendants des patients fictifs. La gravité s’apprécie dans le dossier.
 
 ## Oreille · Prendre en main le viseur
 

@@ -35,9 +35,15 @@ Ouvrez [le simulateur local](http://127.0.0.1:8080/#simulateur). Utilisez **Ctrl
 | Démonstration, quiz et repérage | [sim.js](dist/sim.js), [entrainement.js](dist/entrainement.js), [reperage.js](dist/reperage.js), [cliches.js](dist/cliches.js) |
 | Médias | [photos/](dist/photos/), [references/](dist/references/), [guide.pdf](dist/guide.pdf), [fiche.pdf](dist/fiche.pdf) |
 
+### Modifier les ateliers cliniques
+
+Les nouveaux modules partagent [centre.js](dist/clinique/centre.js). Les dossiers et leurs références se trouvent dans [sinus.js](dist/clinique/sinus.js), [poumons.js](dist/clinique/poumons.js), [urines.js](dist/clinique/urines.js) et [references.js](dist/clinique/references.js). Conserver les indices et les liens entre corrections et documents. Le laboratoire, les ateliers et la grille sont gérés par `labo.js`, `ateliers.js` et `renvois.js`. La progression utilise `otopratique-clinique-1`. Les dossiers ont 13 champs, plus deux pour les analyses urinaires.
+
+Pour la vérification automatisée locale avec Node.js et jsdom, installer les dépendances de développement dans `tests/`, puis exécuter `node ../tests/extended.cjs` et `node ../tests/flow.cjs` depuis `dist/`. Ces tests ne remplacent ni la vérification visuelle ni une revue médicale. Le script `node ../tests/export.cjs` exécuté depuis le même dossier régénère la grille CSV après une modification des cas.
+
 ### Modifier le module Gorge
 
-Le dossier [dist/gorge](dist/gorge/) contient les scénarios dans `cas.js`, le schéma et ses zones dans `anatomie.js`, la navigation et les interactions dans `gorge.js`, le guide dans `guide.js` et son corpus dans `sources.js`. Le style du module est dans `gorge.css`. Les photos et le repérage utilisent `photos.js` et `reperage.js`.
+Le dossier [dist/gorge](dist/gorge/) contient les scénarios dans `cas.js`, le schéma et ses zones dans `anatomie.js`, les cibles de chaque photo dans `optique.js`, la navigation et les interactions dans `gorge.js`, le guide dans `guide.js` et son corpus dans `sources.js`. Le style du module est dans `gorge.css`. Les photos et le repérage utilisent `photos.js` et `reperage.js`.
 
 Les identifiants internes de cas et les indices de sources commencent à 0. Les liens `#gorge/cas/1` à `#gorge/cas/30` et les codes des clichés commencent à 1. La valeur 0 pour une photo indique son absence. Conserver les indices pour préserver les références et la progression `otopratique-gorge-v1`. Tester une contamination, un résultat invalide, une urgence sans examen et la navigation vers l’oreille. Vérifier les références et leurs populations avant toute modification clinique.
 

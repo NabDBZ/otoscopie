@@ -539,7 +539,7 @@ class ClinicalStudio{
     <div class="stAnswer ${d.key===0?'stCorrect':'stRevise'}">${I(d.key===0?'check':'bulb',18)}<div><b>${this.t.clues[0]}</b><p>${this.t.reason}</p></div></div>
     <details><summary>Revoir mon raisonnement</summary><p>Votre hypothèse initiale · ${this.c.choices[d.dx]}</p><p>Indice choisi · ${this.t.clues[d.key]}</p><p>${this.item.q}</p></details>
     <div class="stClinicalTools">${liveButton('compare',I('compare',18)+'Comparer les aspects','textlink')}${liveButton('real',I('photo',18)+'Atlas de comparaison','textlink')}${liveButton('hunt',I('aim',17)+'Repérage photo','textlink')}</div>
-    ${sourcePanel(caseRefs[this.item.group])}
+    ${sourcePanel(earRefs[this.item.id])}
    </div>`:
    `<p>Reliez les observations au motif de consultation. Vous pourrez modifier vos choix avant de les vérifier.</p>
     <div class="stForm" id="stHypotheses" hidden>

@@ -4,7 +4,7 @@
 
 ## Signaler une erreur
 
-Pour signaler un problème, indiquez le titre du cas, le côté sélectionné, la commande utilisée, le résultat observé et le résultat attendu. Précisez le navigateur et le type d’appareil pour un problème d’affichage. Pour une correction clinique, joignez le lien vers la recommandation, sa date et la population visée.
+Pour signaler un problème, indiquez le titre du cas, le côté sélectionné, la commande utilisée, le résultat observé et le résultat attendu. Précisez le navigateur et le type d’appareil pour un problème d’affichage. Pour une correction clinique, privilégiez les guides québécois, puis les documents canadiens et américains. Réservez les publications iconographiques aux crédits. Joignez le lien vers la recommandation, sa date et la population visée.
 
 **Le dépôt est public.** Utilisez les scénarios fictifs intégrés. N’ajoutez aucune donnée de patient, photo personnelle, capture de dossier médical ou information confidentielle dans une demande ou un fichier.
 
@@ -53,7 +53,7 @@ Les identifiants des consultations vont de `0` à `49`. Plusieurs listes utilise
 
 1. Repérez le même indice dans `scenarios`, `exercises`, `entretiens`, `earCases`, `lensCases` et `careScripts`. Vérifiez le motif, l’âge, le côté, les réponses et le plan de soins ensemble.
 2. Vérifiez les règles d’urgence et de manipulation dans `entrainement.js` et `examens.js`. Distinguez l’inspection externe, la vue limitée et l’examen différé.
-3. Reliez la correction clinique à la référence pertinente dans `sources` et vérifiez les renvois de `caseRefs`. Précisez ce qui vient de l’entretien, de la photographie ou d’un test rapporté.
+3. Reliez la correction clinique à la référence pertinente dans `sources` et vérifiez les renvois de `earRefs`. Précisez ce qui vient de l’entretien, de la photographie ou d’un test rapporté.
 4. Pour une nouvelle vignette, vérifiez aussi les regroupements, les compteurs, les filtres et la compatibilité avec les résultats déjà enregistrés.
 
 ### Modifier une image

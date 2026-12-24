@@ -35,7 +35,7 @@ Utilisez le sélecteur **Oreille / Gorge / Sinus / Poumons / Urines** dans l’e
 | Poumons | 9 | Comparer les rythmes respiratoires et distinguer une toux simple d’une situation urgente. |
 | Urines | 10 | Lire quatre plages d’une bandelette simulée et exploiter un rapport de culture avec antibiogramme. |
 
-[Guide des nouveaux ateliers](docs/CLINIQUE.md) · [Grille des corrections et des sources pour 58 cas](dist/clinique/renvois.csv)
+[Guide des nouveaux ateliers](docs/CLINIQUE.md) · [Grille des corrections et des sources pour 108 cas](dist/clinique/renvois.csv)
 
 ### Gorge · 30 cas pédiatriques et adultes
 
@@ -50,7 +50,7 @@ Utilisez le sélecteur **Oreille / Gorge / Sinus / Poumons / Urines** dans l’e
 
 Commencez par **Atelier** ou **Labo**, puis ouvrez **Cas cliniques**. Les gestes de simulation et les choix de triage ne constituent pas des mesures médicales. Le laboratoire propose une reconstitution qualitative de quatre résultats d’intérêt, sans reproduire le nuancier original. La notice de la trousse exacte et les procédures locales priment.
 
-La rubrique **Sources** présente les repères et la correction de chaque cas, avec les liens vers les documents officiels. Les crédits des photos et les sources cliniques sont séparés. Les photographies et les examens spécialisés sont indépendants des patients fictifs. La gravité s’apprécie dans le dossier.
+Dans chaque module, **Sources** ou **Ressources** présente les repères et la correction de chaque cas, avec les liens vers les documents officiels. Les crédits des photos et les sources cliniques sont séparés. Les photographies et les examens spécialisés sont indépendants des patients fictifs. La gravité s’apprécie dans le dossier.
 
 ## Oreille · Prendre en main le viseur
 
@@ -98,7 +98,7 @@ Une image fixe ne mesure ni la mobilité du tympan ni la pression dans l’oreil
 
 Le navigateur conserve localement la progression, les favoris et les consultations en cours lorsque le stockage est disponible. Ces données ne se synchronisent pas entre appareils. Sur un poste partagé, utilisez **Ma progression → Effacer mes résultats sur cet appareil** en fin de séance. Ne saisissez aucune donnée de patient réel.
 
-Dans le module Oreille, **Ressources** rassemble 43 références, dont celles de l’INESSS, de la Société canadienne de pédiatrie et de sociétés savantes américaines. Consultez les versions à jour et vérifiez les populations visées avant toute utilisation clinique.
+Dans le module Oreille, **Ressources** rassemble 47 entrées, dont celles de l’INESSS, de la Société canadienne de pédiatrie et de sociétés savantes américaines. Consultez les versions à jour et vérifiez les populations visées avant toute utilisation clinique.
 
 - [Bibliographie de la gorge](docs/GORGE.md#bibliographie-annotée)
 - [Bibliographie de l’oreille](docs/REFERENCES.md)

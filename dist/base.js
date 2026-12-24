@@ -42,6 +42,14 @@ function headControls(){return '<button class="icon glass" title="Recommencer ce
 const keyForSim=()=>[sim.baby?'b':'a',sim.right?'d':'g'].join('')
 function header(){
  const key=(location.hash.slice(1)||'simulateur').split('/')[0]
+ const throat=key==='gorge'
+ document.body.classList.toggle('throat',throat)
+ $('#mEar').setAttribute('aria-current',String(!throat))
+ $('#mThroat').setAttribute('aria-current',String(throat))
+ $('.progress').dataset.go=throat?'gorge/progres':'progres'
+ $('footer button').dataset.go=throat?'gorge/ressources':'ressources'
+ document.title='OtoPratique · '+(throat?'Gorge et test du streptocoque A':'Simulateur d’otoscopie')
+ if(throat)return gHeader()
  $('nav').innerHTML=[['simulateur','ear','Simulateur'],['cas','case','Cas cliniques'],['atlas','photo','Atlas photo'],['ressources','book','Ressources']].map(([link,ic,label])=>'<a href="#'+link+'" '+(link===key?'aria-current="page"':'')+'>'+I(ic,19)+label+'</a>').join('')
  const n=Object.keys(state.cases).length
  $('.progress').innerHTML='<span class="ring" style="--v:'+n*2+'%">'+I('bars',16)+'</span><span>Ma progression<small>'+n+' / 50 cas</small></span>'

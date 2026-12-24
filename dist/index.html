@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087e76">
-<title>OtoPratique · Simulateur d’otoscopie</title>
-<meta name="description" content="Pratique interactive de l’otoscopie pour les pharmaciens du Québec. Explorez les repères de l’oreille et entraînez-vous avec 50 cas et 80 planches photographiques.">
+<title>OtoPratique · Oreille et gorge</title>
+<meta name="description" content="Simulations en pharmacie au Québec. Explorez l’oreille et la gorge, pratiquez le prélèvement pharyngé et le triage dans 80 cas pédiatriques et adultes.">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mouvement.css">
 <link rel="stylesheet" href="consultation.css">
 <link rel="stylesheet" href="otoscope.css">
@@ -12,11 +12,12 @@
 <link rel="stylesheet" href="viseur.css">
 <link rel="stylesheet" href="conduite.css">
 <link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="gorge/gorge.css">
 </head>
 <body>
-<header><div class="wrap header"><a class="logo" href="#simulateur"><svg viewBox="0 0 44 44" width="43" height="43" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"><path d="M7 17A14 14 0 0 1 35 17C35 25 26 28 25 34C23 43 10 41 11 33"/><path d="M14 17a7 7 0 0 1 14 0c0 7-9 8-9 13"/><path d="M4 24h5l3 4 5-10 3 5h3" stroke-width="2.7"/></svg><span>Oto<b>Pratique</b></span></a><nav></nav><button class="progress" data-go="progres"></button></div></header>
+<header><div class="wrap header"><a class="logo" href="#simulateur"><svg viewBox="0 0 44 44" width="43" height="43" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"><path d="M7 17A14 14 0 0 1 35 17C35 25 26 28 25 34C23 43 10 41 11 33"/><path d="M14 17a7 7 0 0 1 14 0c0 7-9 8-9 13"/><path d="M4 24h5l3 4 5-10 3 5h3" stroke-width="2.7"/></svg><span>Oto<b>Pratique</b></span></a><div class="modules" role="group" aria-label="Module de formation"><a href="#simulateur" id="mEar">Oreille</a><a href="#gorge" id="mThroat">Gorge</a></div><nav></nav><button class="progress" data-go="progres"></button></div></header>
 <main class="wrap" id="app"></main>
 <footer class="wrap"><span>OtoPratique · Formation en pharmacie au Québec</span><button data-go="ressources">Sources et limites cliniques</button></footer>
 <dialog id="modal"></dialog><div role="status" id="toast"></div>
-<script src="donnees.js"></script><script src="cas.js"></script><script src="base.js"></script><script src="sim.js"></script><script src="entrainement.js"></script><script src="pavillon.js"></script><script src="gestes.js"></script><script src="reperage.js"></script><script src="entretiens.js"></script><script src="cliches.js"></script><script src="consultation.js"></script><script src="examens.js"></script><script src="optique.js"></script><script src="otoscope.js"></script><script src="manipulation.js"></script><script src="photographie.js"></script><script src="viseur.js"></script><script src="conduite.js"></script><script src="atelier.js"></script><script src="app.js"></script>
+<script src="donnees.js"></script><script src="cas.js"></script><script src="base.js"></script><script src="sim.js"></script><script src="entrainement.js"></script><script src="pavillon.js"></script><script src="gestes.js"></script><script src="reperage.js"></script><script src="entretiens.js"></script><script src="cliches.js"></script><script src="consultation.js"></script><script src="examens.js"></script><script src="optique.js"></script><script src="otoscope.js"></script><script src="manipulation.js"></script><script src="photographie.js"></script><script src="viseur.js"></script><script src="conduite.js"></script><script src="atelier.js"></script><script src="gorge/anatomie.js"></script><script src="gorge/photos.js"></script><script src="gorge/sources.js"></script><script src="gorge/cas.js"></script><script src="gorge/guide.js"></script><script src="gorge/reperage.js"></script><script src="gorge/gorge.js"></script><script src="app.js"></script>
 </body></html>

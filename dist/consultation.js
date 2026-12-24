@@ -125,7 +125,7 @@ function visitDecision(c,t,v){
  ${j===1?`<div class="vLevel${isUrgent(c)?' urgent':''}">${I('clock',16)}${severity(c.id)}</div>`:''}
  <div class="feedback ${ok?'good':'wrong'}"><strong>${I(ok?'check':'bulb',18)}${ok?['Bon repérage','Bonne orientation','Bonne décision'][j]:['Un autre indice est plus utile','Orientation à revoir','Conseil à revoir'][j]}</strong>
  ${ok?'':`<b>${list[0]}</b> · `}${why}</div>
- ${j===1?sourcePanel(caseRefs[c.group]):''}
+ ${j===1?sourcePanel(earRefs[c.id]):''}
  ${j===1&&!ok?visitBtn('Next','Rectifier mon orientation'):visitBtn('Next',['Choisir l’orientation',v.bypass?'Revoir l’examen après transfert':isUrgent(c)?'Préparer la transmission':'Découvrir la suite','Voir mon bilan'][j])}</div>`:''
  return `<div class="vLabel">${j===2?visitMessage:I(j?'shield':'aim',19)}${labels[j]}</div>${followUp}
  <h2 id="vPrompt" class="${j===2?'vChange':''}">${title}</h2>${drop}
@@ -137,7 +137,7 @@ function visitResult(c,t,v){
  const results=v.picks.map((k,j)=>`<details class="vRow"><summary><span class="${k===null?'skip':k===0?'win':'missed'}">${I(k===null?'info':k===0?'check':'reset',17)}${visitDomains[j]}</span>${k===null?'Non évalué':k===0?'Réussi':'À revoir'}</summary><p><b>${[t.clues,c.choices,t.plans][j][0]}</b></p><p>${[t.reason,c.a,t.why][j]}</p></details>`).join('')
  return `<div class="vScore"><div class="scoreArc" style="--part:${100*points/total}%"><b>${points} / ${total}</b></div><div><div class="vLabel">Bilan du cas</div><h2 id="vPrompt">${points===total?'Consultation réussie':'Points à revoir'}</h2></div></div>
  ${v.bypass?'<p>Orientation directe. Le repérage de l’indice est exclu du score.</p>':''}
- <div class="vScores">${oResult(v)}${results}</div><div class="vTakeaway"><b>${severity(c.id)}</b>${c.a}</div>${sourcePanel(caseRefs[c.group])}
+ <div class="vScores">${oResult(v)}${results}</div><div class="vTakeaway"><b>${severity(c.id)}</b>${c.a}</div>${sourcePanel(earRefs[c.id])}
  <div class="vButtons">${visitBtn('Again',I('reset',16)+'Rejouer','secondary')}${visitBtn('Continue',last?(series?'Bilan de la série':'Ma progression'):'Cas suivant')}</div>`
 }
 function visitFocus(el,block='nearest'){

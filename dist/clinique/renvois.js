@@ -1,5 +1,10 @@
 // Une seule correspondance pour les pages des formateurs et les exports.
 function rxIndex(key){
+ if(key==='oreille')return exercises.map(c=>{
+  const t=entretiens[c.id]
+  return {n:c.id+1,title:c.title,age:c.age,conclusion:c.choices[0],explanation:c.a+' '+t.reason,
+   follow:t.change+' → '+t.plans[0]+' '+t.why,refs:earRefs[c.id].map(n=>sources[n-1]),photos:[]}
+ })
  const throat=key==='gorge',mod=rxLibrary[key],cases=throat?gCases:mod.cases,library=throat?gSources:mod.refs
  return cases.map((c,id)=>{
   let indices=c.refs.slice()
@@ -28,8 +33,8 @@ function rxTrace(key){
  <details><summary>Afficher les ${list.length} corrections</summary>${list.map(c=>`<details><summary>${gNum(c.n)} · ${c.title} · ${c.age}</summary>
  <h3>${c.conclusion}</h3><p>${c.explanation}</p><p><b>Suivi</b> · ${c.follow}</p>
  ${c.refs.map(r=>`<a href="${r.url}" target="_blank" rel="noopener">${r.title} ↗</a>`).join('')}
- <a href="#${key}/cas/${c.n}">Refaire cette consultation →</a></details>`).join('')}</details>
- <a href="clinique/renvois.csv" download>Télécharger la grille des 58 cas révisés (CSV)</a></section>`
+ <a href="#${key==='oreille'?'cas/'+(c.n-1):key+'/cas/'+c.n}">Refaire cette consultation →</a></details>`).join('')}</details>
+ <a href="clinique/renvois.csv" download>Télécharger la grille des 108 cas (CSV)</a></section>`
 }
 
 function rxMemo(){

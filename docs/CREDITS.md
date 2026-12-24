@@ -157,3 +157,26 @@ Les quatre vues de la rubrique **Tenue** sont tirées de [T. Harris, *Pneumatic 
 | [T2](../dist/photos/T2.jpg) | 6 | Prise de l’otoscope |
 | [T3](../dist/photos/T3.jpg) | 7 | Appui de la main |
 | [T4](../dist/photos/T4.jpg) | 4 | Prise de la poire pour l’otoscopie pneumatique |
+
+## Gorge
+
+Chaque lien mène au fichier local. La source et les conditions de réutilisation sont aussi accessibles dans l’atlas. Les photos sont affichées entières. Les cercles de correction de l’exercice sont une couche interactive séparée. Les vignettes fictives ne décrivent pas les personnes photographiées.
+
+| Cliché | Objet | Auteur et source | Licence |
+| --- | --- | --- | --- |
+| [G01.jpg](../dist/gorge/photos/G01.jpg) | Repères chez l’enfant | [Lusb · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amigdalas_%28cropped%29.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [G02.jpg](../dist/gorge/photos/G02.jpg) | Amygdales et cryptes | [Klem · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Throat_with_Tonsils_0012J.jpeg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [G03.jpg](../dist/gorge/photos/G03.jpg) | Aspect sans amygdales visibles | [Physicistjedi at English Wikipedia · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Uvula_without_tonsils.jpg) | [Domaine public](https://commons.wikimedia.org/wiki/File:Uvula_without_tonsils.jpg#Licensing) |
+| [G04.jpg](../dist/gorge/photos/G04.jpg) | SGA avec pétéchies du palais | [CDC / Dr Heinz F. Eichenwald, PHIL 3183 · source gratuite sur phil.cdc.gov via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Streptococcal_pharyngitis.jpg) | [Domaine public](https://phil.cdc.gov/Details.aspx?pid=3183) |
+| [G05.jpg](../dist/gorge/photos/G05.jpg) | Pharyngite streptococcique exsudative | [James Heilman, MD · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pos_strep.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [G06.jpg](../dist/gorge/photos/G06.jpg) | Streptocoque chez un enfant de 8 ans | [James Heilman, MD · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Strep_throat2010.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [G07.jpg](../dist/gorge/photos/G07.jpg) | SGA avec rougeur amygdalienne | [James Heilman, MD · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:StrepAug2010.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [G08.jpg](../dist/gorge/photos/G08.jpg) | Scarlatine et langue framboisée | [Martin Kronawitter · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scharlach.JPG) | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
+| [G09.jpg](../dist/gorge/photos/G09.jpg) | Mononucléose avec exsudat abondant | [James Heilman, MD · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mononucleosis.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [G10.jpg](../dist/gorge/photos/G10.jpg) | Pharyngite avec rhinorrhée | [Dake · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pharyngitis.jpg) | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
+| [G11.jpg](../dist/gorge/photos/G11.jpg) | Herpangine chez l’enfant | [James Heilman, MD · version de 960 px de Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Herpangina2016.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [G12.jpg](../dist/gorge/photos/G12.jpg) | Herpangine du voile du palais | [Sterenau · version de 960 px de Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Herpangine_03.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [G13.jpg](../dist/gorge/photos/G13.jpg) | Abcès périamygdalien droit | [James Heilman, MD · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PeritonsilarAbsess.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [G14.jpg](../dist/gorge/photos/G14.jpg) | Tonsillolithe | [Glacko2021 at the English Wikipedia · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tonsillolith_in_mouth.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [G15.jpg](../dist/gorge/photos/G15.jpg) | Candidose buccale | [CDC / Sol Silverman, Jr., DDS, PHIL 6053 · source gratuite sur phil.cdc.gov via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CandidiasisFromCDCinJPEG03-18-06.JPG) | [Domaine public](https://phil.cdc.gov/Details.aspx?pid=6053) |
+| [G16.jpg](../dist/gorge/photos/G16.jpg) | Candidose étendue | [CDC, PHIL 1217 · source gratuite sur phil.cdc.gov via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oral_thrush_Aphthae_Candida_albicans._PHIL_1217_lores.jpg) | [Domaine public](https://phil.cdc.gov/Details.aspx?pid=1217) |

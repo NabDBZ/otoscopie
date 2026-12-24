@@ -1,14 +1,16 @@
 # OtoPratique
 
-**Simulateur d’otoscopie en français pour les pharmaciens du Québec**
+**Examen de l’oreille et de la gorge pour les pharmaciens du Québec**
 
-50 consultations fictives · 25 présentations en pratique libre · 80 planches cliniques · Utilisable hors ligne
+80 consultations fictives · 2 simulateurs · 2 atlas cliniques · Utilisable hors ligne
 
 Un enfant pleure pendant l’examen et son tympan paraît rouge. Quels autres signes faut-il chercher avant de retenir une otite moyenne aiguë ? Et si un bouchon empêche de voir le tympan, que peut-on encore conclure ?
 
 OtoPratique permet de travailler ces questions en consultation simulée. Vous interrogez le patient ou son parent, manipulez le pavillon et l’otoscope, puis reliez vos observations aux symptômes pour proposer une conduite et un suivi.
 
-**[Télécharger la formation complète (ZIP)](https://github.com/NabDBZ/otoscopie/archive/refs/heads/main.zip)** · [Guide illustré de 55 pages](dist/guide.pdf) · [Aide-mémoire de 2 pages](dist/fiche.pdf) · [Animer un atelier en équipe](docs/ATELIER.md)
+Dans le module **Gorge**, vous décidez si un mal de gorge nécessite un prélèvement ou une orientation urgente. Comparez des exsudats dans une pharyngite à streptocoque du groupe A (SGA) et une mononucléose, puis entraînez-vous à interpréter des résultats de tests simulés.
+
+**[Télécharger la formation complète (ZIP)](https://github.com/NabDBZ/otoscopie/archive/refs/heads/main.zip)** · [Guide d’otoscopie de 55 pages](dist/guide.pdf) · [Aide-mémoire de l’oreille](dist/fiche.pdf) · [Animer un atelier en équipe](docs/ATELIER.md)
 
 > [!IMPORTANT]
 > Formation indépendante, non accréditée et sans validation clinique externe. Les consultations sont fictives. L’outil ne remplace ni la pratique supervisée ni l’évaluation clinique d’une personne. Les décisions réelles demeurent soumises aux compétences du professionnel, à son champ d’exercice et aux protocoles en vigueur.
@@ -21,7 +23,20 @@ OtoPratique permet de travailler ces questions en consultation simulée. Vous in
 
 Aucun compte ni logiciel de développement n’est nécessaire. Sur GitHub, cliquer sur `index.html` affiche son code. Pour utiliser le simulateur, ouvrez le fichier extrait sur votre appareil.
 
-## Prendre en main le viseur
+## Choisir un module
+
+Utilisez le sélecteur **Oreille / Gorge** dans l’en-tête. Les onglets, les sources, les cas et la progression suivent le module choisi. La progression reste sur l’appareil. Les dossiers sont fictifs et aucune alerte ne contacte un service réel.
+
+### Gorge · 30 cas pédiatriques et adultes
+
+- **Simulateur** propose 11 aspects de la gorge. Faites dire « aaa », déplacez la lumière et identifiez les structures. En mode de prélèvement, relâchez la pointe sur les deux amygdales et la paroi pharyngée postérieure. Les boutons de zone permettent aussi de participer au clavier.
+- **Cas cliniques** commence par le triage. Demandez les symptômes et les antécédents, décidez si le test est indiqué et organisez le suivi. Dans les cas urgents, les instruments sont bloqués.
+- **Atlas photo** rassemble 16 photographies indépendantes des scénarios. Comparez les clichés, masquez les légendes ou entraînez-vous sur 10 repères cliquables.
+- **Ressources** présente un guide imprimable et 37 références commentées. Les cas utilisent le PMN de l’INESSS de juin 2025 comme référence pédagogique. Les conditions d’exercice du pharmacien sont traitées séparément.
+
+[Atelier Gorge, cas suggérés et bibliographie](docs/GORGE.md) · [Crédits des photos](docs/CREDITS.md#gorge)
+
+## Oreille · Prendre en main le viseur
 
 Dans **Simulateur**, commencez par la présentation **Normal**. Choisissez l’âge du modèle et le côté à examiner. Regardez la **Démo** ou prenez la main à tout moment.
 
@@ -35,7 +50,7 @@ Dans **Simulateur**, commencez par la présentation **Normal**. Choisissez l’�
 
 Au clavier, utilisez **Tab** pour sélectionner une commande et les **flèches** pour ajuster le geste. Dans le viseur, **Entrée** recentre l’image et les touches **+** et **−** règlent le zoom.
 
-## Explorer les 50 consultations
+## Oreille · Explorer les 50 consultations
 
 Les cinq thèmes comptent chacun dix cas. Les niveaux **Débutant**, **Intermédiaire** et **Avancé** indiquent la difficulté de l’exercice. La gravité clinique s’apprécie séparément.
 
@@ -53,7 +68,7 @@ Dans **Cas cliniques**, choisissez une vignette ou lancez une **Série de 5**. P
 
 Le bilan sur quatre points évalue **l’hypothèse, l’indice, l’orientation et le suivi**. Dans **Ma progression**, retrouvez les favoris et les cas à revoir. Le dernier essai de chaque cas compte.
 
-## Comprendre les images
+## Oreille · Comprendre les images
 
 - **25 présentations en pratique libre** permettent de comparer, par exemple, une rougeur, un bombement discret et un bombement net.
 - **45 clichés de référence dans le viseur** illustrent les signes des cas. La traction, l’angle et la lumière modifient le cadrage, la netteté et le champ visible sur une photographie fixe.
@@ -67,9 +82,10 @@ Une image fixe ne mesure ni la mobilité du tympan ni la pression dans l’oreil
 
 Le navigateur conserve localement la progression, les favoris et les consultations en cours lorsque le stockage est disponible. Ces données ne se synchronisent pas entre appareils. Sur un poste partagé, utilisez **Ma progression → Effacer mes résultats sur cet appareil** en fin de séance. Ne saisissez aucune donnée de patient réel.
 
-La rubrique **Ressources** rassemble 43 références, dont celles de l’INESSS, de la Société canadienne de pédiatrie et de sociétés savantes américaines. Consultez les versions à jour et vérifiez les populations visées avant toute utilisation clinique.
+Dans le module Oreille, **Ressources** rassemble 43 références, dont celles de l’INESSS, de la Société canadienne de pédiatrie et de sociétés savantes américaines. Consultez les versions à jour et vérifiez les populations visées avant toute utilisation clinique.
 
-- [Bibliographie et liens vers les publications](docs/REFERENCES.md)
+- [Bibliographie de la gorge](docs/GORGE.md#bibliographie-annotée)
+- [Bibliographie de l’oreille](docs/REFERENCES.md)
 - [Crédits des photographies et conditions de réutilisation](docs/CREDITS.md)
 - [Installation technique, structure du projet et contributions](CONTRIBUTING.md)
 

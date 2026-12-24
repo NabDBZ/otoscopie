@@ -11,7 +11,7 @@ const gSources=[
  },
  {
   "title": "CDC · 18 novembre 2025 · Pharyngite à SGA",
-  "note": "Début soudain, fièvre, odynophagie, ganglions cervicaux antérieurs douloureux, pétéchies palatines, amygdales gonflées avec ou sans exsudats. Toux, coryza, dysphonie, ulcères buccaux ou conjonctivite en contexte viral franc écartent d’ordinaire le besoin de dépistage. L’examen isolé ne tranche pas en l’absence de signes viraux francs. SGA estimé dans 20 à 30 % des pharyngites pédiatriques et 5 à 15 % des adultes. Si test rapide antigénique négatif, les CDC demandent une culture de confirmation chez les enfants symptomatiques de 3 ans ou plus avec rappel de la famille prévu. Chez l’adulte habituel, pas de culture de routine. Ce point de comparaison américain ne doit pas remplacer le protocole québécois et ne s’applique pas automatiquement aux tests moléculaires.",
+  "note": "Début soudain, fièvre, odynophagie, ganglions cervicaux antérieurs douloureux, pétéchies palatines, amygdales gonflées avec ou sans exsudats. Toux, coryza, dysphonie, ulcères buccaux ou conjonctivite en contexte viral franc écartent d’ordinaire le besoin de dépistage. L’examen isolé ne tranche pas en l’absence de signes viraux francs. SGA estimé dans 20 à 30 % des pharyngites pédiatriques et 5 à 15 % des adultes. Si test rapide antigénique négatif, les points clés des CDC visent les enfants symptomatiques de 3 ans ou plus, le corps du texte ceux de plus de 3 ans. Prévoir une culture et le rappel de la famille selon le protocole applicable. Chez l’adulte habituel, pas de culture de routine. Ce point de comparaison américain ne doit pas remplacer le protocole québécois et ne s’applique pas automatiquement aux tests moléculaires.",
   "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
  },
  {
@@ -82,12 +82,12 @@ const gSources=[
  {
   "title": "INESSS, protocole médical national nº 888054, juin 2025, p. 1–4 et 7",
   "url": "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Ordonnances_collectives/Pharyngite-amygdalite/Symptomes_pharyngite_amygdalite_PMN_INESSS.pdf",
-  "note": "Parcours pour une personne symptomatique. Le PMN et son modèle d’ordonnance collective s’adressent notamment à l’infirmière. En pharmacie, cette logique a une valeur pédagogique et doit être distinguée des règles d’habilitation propres aux pharmaciens."
+  "note": "Critères d’entrée, contre-indications, score de Centor modifié, tests, conduite et cas de consultation obligatoire. Les pages 1 et 2 indiquent > 38,0 °C. Le schéma de la page 7 inclut 38,0 °C à l’entrée. Les exercices suivent le texte principal. Ce protocole destiné notamment aux infirmières ne définit pas les habilitations du pharmacien."
  },
  {
   "title": "INESSS, rapport d’appui, juin 2025, p. 7–8 et 13–14",
   "url": "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Ordonnances_collectives/Pharyngite-amygdalite/Symptomes_pharyngite_amygdalite_GN_INESSS.pdf",
-  "note": "Les cibles sont les amygdales et la paroi pharyngée postérieure. Le rapport distingue le test antigénique et le test d’amplification des acides nucléiques (TAAN). La confirmation d’un résultat négatif ne vise pas systématiquement le TAAN. Respecter la notice et les règles locales."
+  "note": "Les cibles sont les amygdales et la paroi pharyngée postérieure. Le rapport distingue le test antigénique et le test d’amplification des acides nucléiques (TAAN). La confirmation d’un résultat négatif ne vise pas systématiquement le TAAN. Respecter la notice et les règles locales. Page 8, le comité souligne qu’un antécédent de rhumatisme articulaire aigu impose de ne pas attendre la culture pour obtenir un avis ou décider du traitement, surtout en cas de séquelles cardiaques."
  },
  {
   "title": "INESSS, guide d’usage optimal, mars 2016, mise à jour de septembre 2017, p. 1–2",
@@ -160,9 +160,9 @@ const gSources=[
   "note": "Orientation clinique, étiologies et otalgie projetée."
  },
  {
-  "title": "Cochrane · Performance des tests antigéniques chez les enfants, 2016",
-  "url": "https://ari.cochrane.org/news/new-diagnostic-test-accuracy-review",
-  "note": "Moyennes pédiatriques approximatives de sensibilité (86 %) et de spécificité (95 %). Études hétérogènes, pas une garantie pour une trousse donnée."
+  "title": "INESSS · Comparaison des tests rapides, rapport de juin 2025, p. 13–14",
+  "url": "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Ordonnances_collectives/Pharyngite-amygdalite/Symptomes_pharyngite_amygdalite_GN_INESSS.pdf#page=14",
+  "note": "Les auteurs rapportent une sensibilité de l’ordre de 85 % pour les tests antigéniques contre environ 98 % pour les TAAN. Ces estimations ne garantissent pas la performance d’une trousse donnée."
  },
  {
   "title": "CDC · Signes de candidose",
@@ -175,13 +175,28 @@ const gSources=[
   "note": "Cryptes, petits dépôts et prise en charge conservatrice."
  },
  {
-  "title": "CMAJ · Syndrome de Lemierre, 2015",
-  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4627880/",
-  "note": "Cas clinique et discussion. Douleur ou tuméfaction cervicale et aggravation systémique après une pharyngite, notamment chez les jeunes adultes."
+  "title": "IDSA · Guide de pratique de 2012, tableau 3 et discussion des autres causes bactériennes",
+  "url": "https://academic.oup.com/cid/article/55/10/e86/321183",
+  "note": "Le guide associe le syndrome de Lemierre à une complication grave pouvant suivre une pharyngite. Pour les signaux d’alarme du cou et l’exclusion du parcours de test, se référer au PMN de l’INESSS de 2025, p. 1. Pour la décision de tester le SGA, consulter aussi la mise à jour IDSA de 2025."
  },
  {
   "title": "CDC · Diphtérie, présentation clinique",
   "url": "https://www.cdc.gov/diphtheria/hcp/clinical-signs/index.html",
   "note": "Pseudomembrane adhérente et risque d’obstruction. Situation urgente et distincte du parcours de dépistage du SGA."
+ },
+ {
+  "title": "CDC · Facteurs de risque de candidose",
+  "url": "https://www.cdc.gov/candidiasis/risk-factors/index.html",
+  "note": "La prise d’antibiotiques et l’usage de corticostéroïdes, surtout en inhalation, augmentent le risque de candidose buccopharyngée."
+ },
+ {
+  "title": "CDC · Diphtérie, conduite clinique",
+  "url": "https://www.cdc.gov/diphtheria/hcp/clinical-guidance/index.html",
+  "note": "Précautions contre les gouttelettes pour une diphtérie respiratoire et coordination avec les autorités de santé publique."
+ },
+ {
+  "title": "CDC · Pink Book, chapitre 7, diphtérie",
+  "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-7-diphtheria.html",
+  "note": "La pseudomembrane adhère aux tissus. Une tentative de retrait forcé la fait saigner. Une atteinte étendue peut obstruer les voies respiratoires."
  }
 ]

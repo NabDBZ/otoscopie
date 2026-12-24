@@ -44,8 +44,11 @@ function header(){
  const key=(location.hash.slice(1)||'simulateur').split('/')[0]
  const throat=key==='gorge'
  document.body.classList.toggle('throat',throat)
- $('#mEar').setAttribute('aria-current',String(!throat))
- $('#mThroat').setAttribute('aria-current',String(throat))
+ const clinic=Object.hasOwn(rxLibrary,key)
+ document.body.classList.toggle('clinic',clinic)
+ const active=clinic||throat?key:'simulateur'
+ $$('.modules a').forEach(el=>el.setAttribute('aria-current',String(el.hash==='#'+active)))
+ if(clinic)return rxHeader(key)
  $('.progress').dataset.go=throat?'gorge/progres':'progres'
  $('footer button').dataset.go=throat?'gorge/ressources':'ressources'
  document.title='OtoPratique · '+(throat?'Gorge et test du streptocoque A':'Simulateur d’otoscopie')

@@ -1,0 +1,85 @@
+.modules{gap:1px}
+.modules a{padding:7px 9px;font-size:.86rem}
+.header{height:auto;min-height:76px;gap:12px;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:'brand modules progress' 'tabs tabs tabs';padding:15px 0 0;row-gap:5px}
+.header .logo{grid-area:brand}
+.header nav{grid-area:tabs;min-height:46px;gap:32px;justify-content:start;width:100%}
+.header .modules{grid-area:modules;justify-self:center;background:#f3f6fa}
+.header .modules a{padding:7px 17px}
+.header .progress{grid-area:progress;justify-self:end}
+.header .progress span:nth-child(2){display:block}
+.header nav a{font-size:.92rem}
+.header nav a svg{display:inline}
+body.clinic{--dark:#122e42;--sea:#006f6a;--deep:#046960}
+.clinic .gChoice:hover{border-color:#57a99d;background:#f0fbf9}
+.clinic .gCase:hover{background:#f4fcfb;border-color:#48a196}
+.clinic .gStage .textlink{width:auto;margin:0}
+.clinic .gPanel .textlink{font-size:.91rem}
+.clinic .gDocs{max-width:960px}
+.clinic .gDocs article,.rxSources article{border-left:3px solid #a2d8ce;padding-left:17px;margin:17px 0 24px}
+.clinic .gDocs a,.rxSources a{font-weight:680}
+.rxSources{font-size:.91rem;margin-top:20px;line-height:1.5}
+.rxSources p{margin:5px 0 0}
+.rxDarkLab,.rxPaper,.rxAside{padding:clamp(18px,2.3vw,34px)}
+.rxDarkLab{background:linear-gradient(150deg,#16384e,#10283c);color:white}
+.rxDarkLab>p,.rxPaper>p,.rxAside p{color:#dae6ef;margin:12px 0 19px}
+.rxPaper>p,.rxAside p{color:var(--muted)}
+.rxKicker{display:flex;align-items:center;font-size:.79rem;text-transform:uppercase;letter-spacing:.09em;gap:9px;font-weight:690;margin-bottom:15px;color:#91dfd6}
+.rxPaper .rxKicker{color:var(--deep)}
+.rxDarkLab h2,.rxPaper h2{font-size:clamp(1.55rem,2vw,1.9rem)}
+.rxLabLink,.rxReportRow{display:flex;width:100%;padding:15px 17px;border:1px solid #ffffff42;justify-content:space-between;border-radius:12px;margin-top:10px;background:#ffffff08}
+.rxLabLink:hover,.rxLabLink:focus-visible{background:#ffffff1e}
+.rxLabLink small,.rxReportRow small{display:block;margin-top:2px;color:#a8e6e3;font-weight:500}
+.rxGallery{margin-top:24px;align-items:start}
+.rxFigure{border-radius:15px;overflow:hidden;border:1px solid var(--border);background:white;min-width:0}
+.rxFigure button{display:block;position:relative;width:100%;background:#11283b}
+.rxFigure svg{position:absolute;bottom:10px;right:10px;color:white;padding:6px;box-sizing:content-box;background:#102e44bd;border-radius:7px}
+.rxFigure img{height:232px;width:100%;object-fit:contain}
+.rxFigure figcaption{padding:18px;font-size:.94rem}
+.rxFigure figcaption p{margin:6px 0}
+.rxFigure .gCredit{margin-top:9px}
+.rxPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:10px;margin:12px 0}
+.rxPair img{height:157px}
+.rxPair figcaption{padding:12px;font-size:.86rem}
+.rxPair .gCredit{font-size:.73rem}
+.clinic dialog .rxFigure img{height:auto;max-height:61vh}
+.clinic dialog .rxFigure button{pointer-events:none}
+.clinic dialog .rxFigure button svg{display:none}
+.rxBack{padding:15px 22px}
+.rxBack .gDark{border-radius:12px}
+.rxMeter{display:grid;grid-template-columns:minmax(104px,1.7fr) 1fr 1fr 1fr;align-items:center;justify-items:center;column-gap:9px;border-radius:14px;background:#0720316e;padding:14px 18px 18px;font-weight:600}
+.rxMeter div:nth-child(-n+4){color:#b4d8e1;padding:0 0 10px;font-size:.85rem}
+.rxMeter>span,.rxMeter>div:first-child{justify-self:start}
+.rxMeter>span{font-size:.93rem}
+.rxTape{display:grid;place-items:center;width:46px;background:#fcfbf7;height:65px}
+.rxMeter b{display:block;background:var(--sw);width:33px;height:31px;border-radius:2px;box-shadow:0 0 0 1px #0b163628,inset 1px 2px 5px #00000014}
+.rxMeter button{padding:7px;border:2px solid #ffffff40;border-radius:9px}
+.rxMeter button[aria-pressed=true]{border-color:#7cffe0;background:#09988c;box-shadow:0 0 6px #53ffc744}
+.rxMeter button:not(:disabled):hover{border-color:white}
+.rxTicks{display:flex;gap:8px;margin-top:17px}
+.rxTick{border-radius:9px;flex:auto;justify-content:center;padding:9px;color:#e7f3fa;border:1px solid #fff5}
+.rxDarkLab .isTick{background:#e4faf7;color:#005a55}
+.rxReportRow{background:#f6f8fb;border-color:var(--border);font-size:.96rem}
+.rxReportRow:hover,.rxReportRow.checked{background:#e9f7f4;border-color:#8bcbc0}
+.rxReportRow small{font-weight:690;color:var(--deep);margin:0 0 3px}
+#rxBars{height:180px;display:flex;align-items:end;gap:6px;border-bottom:1px solid #8ab2cb;margin:7px 0 43px}
+#rxBars i{background:linear-gradient(#9de3dc,#51a69c);border-radius:6px 6px 0 0;position:relative;flex:1;transition:opacity .2s}
+#rxBars span{position:absolute;top:100%;margin-top:6px;left:50%;transform:translateX(-50%);font-style:normal;font-size:.77rem}
+.rxSlider{display:flex;align-items:center;gap:10px;margin:20px 0 25px}
+.rxSlider input{accent-color:#79d8c9;flex:1;min-width:40px}
+.rxRate{display:flex;align-items:center;justify-content:center;height:199px;margin:20px 0;background:radial-gradient(circle,#23607766,transparent 72%)}
+.rxLungs{width:232px;transform-origin:center 20%;animation:rxCycle var(--period) ease-in-out infinite}
+@keyframes rxCycle{0%,100%{transform:scale(.85,.88);opacity:.77}42%{transform:scale(1.04);opacity:1}}
+@media(min-width:960px){.header .modules a{padding:8px 21px}}
+@media(max-width:930px){.header .modules a{padding:7px 11px}.header .progress span:nth-child(2){display:none}.header .modules{justify-self:center}}
+@media(max-width:780px){.header{grid-template-areas:'brand progress' 'modules modules' 'tabs tabs';grid-template-columns:1fr auto;row-gap:7px;padding-top:8px}.header .progress span:nth-child(2){display:block}.header .modules{justify-content:space-around;width:100%}.header .modules a{padding:7px 0;text-align:center;flex:1;min-width:0;font-size:.86rem}.header nav{gap:8px;min-height:39px;height:39px;justify-content:space-between}.header nav a{font-size:.89rem}.rxRate{height:145px}.rxLungs{width:184px}.rxMeter{padding:13px;column-gap:5px}.rxTape{height:54px}}
+@media(max-width:580px){.header nav a svg{display:none}.header nav a{font-size:.84rem}.header .modules a{font-size:.83rem}.rxDarkLab .gRow{gap:6px}.rxDarkLab .gGlass{padding:8px}.rxMeter{padding:11px;grid-template-columns:1.5fr 1fr 1fr 1fr}.rxMeter>span{font-size:.84rem}.rxMeter b{width:27px;height:27px}.rxTape{width:37px}.rxTick{font-size:.85rem}.rxMeter button{padding:5px}}
+@media(max-width:390px){.header nav a,.header .modules a{font-size:.74rem}.header nav{gap:4px}.rxDarkLab{padding:14px}.rxDarkLab .gGlass{font-size:.72rem}.rxPair{grid-template-columns:1fr 1fr}}
+@media print{.clinic header,.clinic footer,.clinic .gTop .gRow,.clinic .gHelp{display:none}.clinic{background:white}.clinic .gDocs a:after{content:" (" attr(href) ")";font-size:8pt;overflow-wrap:anywhere}}
+
+.rxTrace a{display:block;margin:11px 0;font-size:.91rem}
+.rxTrace details details{margin-left:10px}
+.rxTrace details details:last-child{padding-bottom:0}
+.gDocs h2+h3,.gDocs details+h3{margin-top:18px}
+.gDocs .rxSources{padding:10px 0;margin:0}
+.gDocs .rxSources article{margin:10px 0 14px}
+@media print{.rxTrace{display:none}.rxTrace *{display:none}}

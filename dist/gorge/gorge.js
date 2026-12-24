@@ -42,10 +42,10 @@ function gProgress(){
  ${redo.map(c=>gNav('/cas/'+(c.id+1),c.title+' · '+gStats[c.id].errors+' erreur(s)','gChoice')).join('')}
  ${n?gBtn('reset','Effacer la progression de la gorge','textlink'):''}</section></div>`
 }
-const gGroupsPhoto={all:'Toutes les photos',normal:'Repères',strep:'SGA et scarlatine',mono:'Mononucléose',viral:'Autres virus',absces:'Abcès',autre:'Autres dépôts'}
+const gGroupsPhoto={all:'Toutes les photos',normal:'Repères',strep:'SGA et scarlatine',mono:'Mononucléose',viral:'Autres virus',absces:'Abcès',autre:'Autres présentations',urgences:'Imagerie des complications',variations:'Variations anatomiques'}
 function gAtlas(){
- app.innerHTML=gTop('Atlas photographique',gBtn('locate',I('pin',18)+' Repérage photo','secondary')+gBtn('blind',I('eye',17)+(gBlind?'Afficher':'Masquer')+' les légendes','secondary')+gBtn('compare',I('compare',17)+'Comparer · '+gPair.length+'/2','primary','',gPair.length!==2),'16 clichés cliniques')+
- `<p class="gIntro">Repérez l’emplacement et l’étendue des lésions. Sélectionnez deux photos pour les comparer. Les clichés proviennent de personnes différentes des cas simulés. Un aspect isolé ne confirme pas l’étiologie.</p>
+ app.innerHTML=gTop('Atlas photographique',gBtn('locate',I('pin',18)+' Repérage photo','secondary')+gBtn('blind',I('eye',17)+(gBlind?'Afficher':'Masquer')+' les légendes','secondary')+gBtn('compare',I('compare',17)+'Comparer · '+gPair.length+'/2','primary','',gPair.length!==2),'52 clichés cliniques')+
+ `<p class="gIntro">Repérez l’emplacement et l’étendue des lésions. Sélectionnez deux photos pour les comparer. Les clichés proviennent de personnes différentes des cas simulés. Les métadonnées techniques de certains fichiers ont été retirées sans modification des pixels. Un aspect isolé ne confirme pas l’étiologie.</p>
  <div class="gFilters gRow">${gSelect('gGroup',gGroupsPhoto,gGroup,'Aspect')}${gPair.length?gBtn('unpair','Vider la sélection','textlink'):''}</div>
  <div class="gGrid gGallery">${gPhotos.map((p,i)=>gGroup==='all'||p.group===gGroup?`<article><button data-g="pic" data-val="${i}"><img src="gorge/photos/${p.file}" alt="Cliché clinique ${i+1}" loading="lazy"><b>${gBlind?'Cliché '+gNum(i+1):p.title}</b></button>
  <div class="gRow">${gBtn('pair',gPair.includes(i)?'✓ Sélectionné':'+ Comparer','textlink',i)}<a target="_blank" rel="noopener" href="${p.url}">Crédit · ${p.license}</a></div></article>`:'').join('')}</div>`
@@ -67,6 +67,7 @@ const gPrep=['Confirmer l’identité, l’indication, le consentement et la cap
 function gStart(c,t){
  const type=c?.type||t
  gState={c,type,phase:c?'tri':'exam',asked:[],seen:[],taken:[],prep:[],open:false,pins:!c,dirty:false,errors:0,tip:'',last:null,dx:c&&shuffle(c.dx),care:shuffle([0,1,2]),test:c?.test||shuffle(['pos','faint','neg','invalid','late'])[0]}
+ gVisualInit(gState)
  app.innerHTML=gTop(c?c.title:'Examen de la gorge',c?gNav('/cas',I('grid',16)+' Tous les cas','secondary'):gSelect('gAspect',Object.fromEntries(Object.entries(gVariants).map(([key,v])=>[key,v[0]])),type,'Aspect simulé')+gNav('/cas',I('case',18)+' Cas cliniques'),c?`Cas ${gNum(c.id+1)} sur 30 · ${c.age} ans`:'Pratique libre')+
  `<div class="gBench"><div class="gLeft"><div class="gDark"><div class="gTools" id="gTools"></div><div id="gScene"></div><div id="gBar"></div></div><div id="gBelow"></div></div>
  <section class="gPanel"><div class="gRow gStage"><span id="gStage"></span>${gBtn('again',I('reset',16)+' Recommencer','textlink')}</div><div id="gPanel"></div><div id="gError" role="alert"></div></section></div>
@@ -92,11 +93,20 @@ function gUpdate(){
  $('#gError').textContent=''
  $('#gStage').textContent=gSteps[p]
  $('#gTools').innerHTML=`<span>${I(tri?'case':'eye',18)} ${tri?'Dossier de consultation':'Vue de face · Schéma'}</span>`+(!tri&&live?gBtn('pins',I('pin',16)+(s.pins?'Masquer':'Repères'),'gGlass'):gBtn('alarm',I('shield',16)+' Alarmes','gGlass'))
- if(tri){
+ if(c?.urgent&&p==='end'){
+  const pic=gViewIndex(s.view)
+  $('#gTools').innerHTML='<span>Après orientation · Document de référence</span>'
+  scene.innerHTML=`<button class="gAfter" data-g="pic" data-val="${s.view-1}"><img src="gorge/photos/${pic.file}" alt="${pic.title}"></button>`
+  $('#gBar').textContent=pic.title
+  $('#gBelow').innerHTML=`<p>${pic.caption} Document indépendant du cas, présenté après l’orientation.</p>${gFilm(s)}<div class="gCredit"><a href="${pic.url}" target="_blank" rel="noopener">${pic.credit}</a> · <a href="${pic.licenseUrl}" target="_blank" rel="noopener">${pic.license}</a></div>`
+ }else if(tri){
   scene.innerHTML=gHistory(s)
   $('#gBar').innerHTML='Données fictives · Évaluez la sécurité avant le geste'
   $('#gBelow').innerHTML=''
+ }else if(s.photoMode){
+  gPhotoRender(s)
  }else{
+  $('#gTools').insertAdjacentHTML('beforeend','<button data-lens="switch" class="gGlass">Photo</button>')
   if(!before){scene.innerHTML=gMouth(type);gPointer(scene.querySelector('.gOral'))}
   scene.className=(s.open?'gOpen ':'')+(p==='swab'?'gSwabbing ':'')+(type==='asym'?'gAsym':'')
   $('#gStick').setAttribute('visibility',p==='swab'&&!s.dirty?'visible':'hidden')
@@ -149,6 +159,7 @@ function gPanel(s){
  if(p==='tri')return `<h2>Peut-on examiner la gorge ?</h2><p>Repérez d’abord les signes de danger. En cas d’urgence, agissez sans attendre les autres réponses.</p>
  ${gBtn('tri',gActions.call,'gChoice danger','call')}${gBtn('tri',gActions.er,'gChoice danger','er')}${gBtn('tri','Poursuivre avec l’examen de la bouche','gChoice','exam')}
  <p class="gHint">${s.asked.length} / 3 questions posées · Ces choix ne déclenchent aucun appel réel.</p>`
+ if(p==='exam'&&s.photoMode)return gPhotoPanel(s)
  if(p==='exam'){
   const ready=open&&[0,1,2].every(i=>seen.includes(i))
   return `<h2>${open?'Repérer les signes':'Dégager le champ'}</h2>
@@ -167,7 +178,7 @@ function gPanel(s){
  ${gPrep.map((v,i)=>gBtn('prep',I(prep.includes(i)?'check':'plus',18)+v,'gChoice '+(prep.includes(i)?'gChecked':''),i)).join('')}
  ${gBtn('start','Prendre l’écouvillon','primary','',prep.length!==3)}<p class="gHint">Assise stable. Convenez d’un signal de pause. L’enfant peut rester avec son parent. Interrompre si le geste n’est plus sécuritaire.</p>`
  if(p==='swab')return s.dirty?`<h2>Contact à éviter</h2><div class="gNote danger">${s.tip}</div><p>Dans cet exercice, jetez l’écouvillon et utilisez-en un neuf. Reprendre les trois zones sous contrôle visuel.</p>${gBtn('fresh','Changer d’écouvillon','primary')}`:
- `<h2>Viser les trois zones</h2><p>Glissez la pointe et relâchez pour simuler un frottement. Seul le point de relâchement compte. Vous pouvez aussi toucher la cible ou utiliser les boutons sous la bouche.</p>
+ `<h2>Viser les trois zones</h2><p>Guidez la pointe sur l’image et relâchez pour simuler un frottement. Seul le point de relâchement compte. Vous pouvez aussi toucher la cible ou utiliser les boutons sous la bouche.</p>
  <div class="gTargets">${gZones.slice(0,3).map((v,i)=>`<span class="${taken.includes(i)?'gChecked':''}">${I(taken.includes(i)?'check':'pin',17)} ${v[2]}</span>`).join('')}</div>
  <p>Frotter les surfaces amygdaliennes ou leurs loges et la paroi postérieure, en incluant les zones inflammatoires. Éviter les structures voisines à l’aller et au retrait.</p>
  ${gBtn('withdraw','Retirer l’écouvillon','primary','',taken.length!==3)}
@@ -184,7 +195,7 @@ function gPanel(s){
  return `<h2>${gDx[c.dx[0]]}</h2><div class="gNote"><b>${summary}</b><br>${gFollow[c.follow][0]}</div><p>${c.reason}</p>
  ${!c.urgent?'<p class="gHint">Réévaluer si persistance ou aggravation. Urgence en cas de détresse respiratoire, d’incapacité à boire ou à gérer la salive.</p>':''}
  <strong>${s.errors?s.errors+' erreur(s) corrigée(s) · à revoir':'Parcours réussi sans erreur'}</strong>
- ${c.photo?gBtn('pic',I('photo',17)+' Cliché de comparaison','secondary',c.photo-1):''}
+
  ${gRefs(c.refs.concat(c.action==='test'?[16,...(s.test==='naan'?[]:[15])]:[]))}
  ${gNav(next?'/cas/'+(next.id+1):'/cas',next?'Cas suivant →':'Retour aux cas')}`
 }
@@ -215,18 +226,23 @@ function gHit(i,keyboard=false){
  if(!s||s.dirty||!['exam','swab'].includes(s.phase)||s.c?.urgent)return
  if(!s.open){s.open=true;s.tip='Vue dégagée. Repérez les amygdales et la paroi postérieure.';gUpdate();return}
  const [x,y,name,lesson]=gZones[i]
- if(keyboard)gAim(x,y)
+ if(s.photoMode&&keyboard){
+  const a=gRealZones(s.view)[i]
+  if(!gFields[s.view]){if(a)gTouchPhoto(s,a[0],a[1]);return}
+  const aim=a?[a[0],a[1]]:[50,Math.min(99,gFields[s.view][4]+5)]
+  gAimReal(s,...aim)
+ }else if(keyboard)gAim(x,y)
  if(s.phase==='exam'){
   s.last=i
   if(!s.seen.includes(i))s.seen.push(i)
-  s.tip='<b>'+name+'</b> · '+(i<2?gVariants[s.type][1]:i===2||i===5||i===4&&['scarlet','yeast'].includes(s.type)?gVariants[s.type][2]:i===3&&s.type==='asym'?'Luette déviée. Orientation urgente.':lesson)
+  s.tip=s.photoMode?'<b>'+name+'</b> · '+lesson:'<b>'+name+'</b> · '+(i<2?gVariants[s.type][1]:i===2||i===5||i===4&&['scarlet','yeast'].includes(s.type)?gVariants[s.type][2]:i===3&&s.type==='asym'?'Luette déviée. Orientation urgente.':lesson)
  }else if(i>2){
-  s.dirty=true;s.errors++;s.tip=name+' · '+lesson
+  s.dirty=true;s.errors++;s.tip=s.photoMode&&i===6?'Contact en dehors des cibles cartographiées. Par précaution, cet exercice demande une reprise.':name+' · '+lesson
  }else{
   if(!s.taken.includes(i))s.taken.push(i)
   s.tip='<b>'+name+'</b> · Frottement simulé.'+(s.taken.length===3?' Les trois zones sont couvertes. Retirez sans toucher la bouche.':'')
   const rub=$('#gRub')
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)rub.animate?.([{transform:'translateY(0)'},{transform:'translateY(-10px)'},{transform:'translateY(12px)'},{transform:'translateY(0)'}],{duration:400})
+  if(rub&&!matchMedia('(prefers-reduced-motion: reduce)').matches)rub.animate?.([{transform:'translateY(0)'},{transform:'translateY(-10px)'},{transform:'translateY(12px)'},{transform:'translateY(0)'}],{duration:400})
  }
  gUpdate()
  if(keyboard)$('#gBelow [data-g="hit"][data-val="'+i+'"]')?.focus({preventScroll:true})
@@ -261,7 +277,7 @@ document.addEventListener('click',e=>{
  case 'rules':return show(gRules+gInterpret+gRefs([16,21,0,2]),'wide')
  case 'tech':return show(gTechnique+gRefs([6,15,26,27]),'wide')
  case 'print':{
-  const els=$$('.gDocs details:not([open])')
+  const els=$$('.gDocs details:not(.rxTrace details):not([open])')
   els.forEach(el=>el.open=true);window.print();els.forEach(el=>el.open=false);return
  }
  case 'reset':return show('<h2>Effacer les résultats de la gorge ?</h2><p>Les résultats des cas de l’oreille seront conservés.</p>'+gBtn('confirm','Effacer mes résultats','primary'))
@@ -291,13 +307,14 @@ document.addEventListener('click',e=>{
  case 'hit':return gHit(i,true)
  case 'plan':
   if(c&&v!==c.action)return gFeedback(c.action==='test'?'Revoyez les critères du PMN et recherchez les signes de scarlatine.':c.action==='support'?'Vérifiez l’âge, les indices viraux et le seuil du score. Aucun facteur imposant une consultation ici.':'Tenez compte de la durée, des antécédents et des autres causes à faire évaluer.')
+  if(v==='test'&&!gFields[s.view]){s.view=s.views.find(n=>gFields[n]);s.zoom=1}
   s.phase=v==='test'?'prep':'dx'
   break
  case 'prep':gToggle(s.prep,i);break
  case 'start':case 'fresh':case 'repeat':
   if(k==='repeat')s.test='pos'
   s.phase='swab';s.taken=[];s.dirty=false;s.tip='Glissez l’écouvillon et relâchez sur une zone. Évitez la langue et la luette.'
-  gAim(554,352)
+  if(s.photoMode){s.cursor=[53,64]}else gAim(554,352)
   break
  case 'withdraw':
   s.tip='Retrait simulé sans contact avec la langue, les lèvres ni les joues.'
